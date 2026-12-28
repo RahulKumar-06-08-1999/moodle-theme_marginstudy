@@ -2,6 +2,8 @@
 
 Margin Study is a free Boost child theme for course-based learning. The dashboard opens the most recently visited accessible course, or offers the course list on a first visit. Calendar and course navigation remain available through Moodle. The theme uses serif headings, paper-coloured surfaces and an original CSS notebook illustration.
 
+![Margin Study dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
+
 ## Install and enable
 
 1. Download the installable **marginstudy-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases).
