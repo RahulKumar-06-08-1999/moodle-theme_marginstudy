@@ -144,6 +144,10 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
     .drawer-toggles .btn, .breadcrumb, .activity-item {
         background-color: var(--ms-sheet); color: var(--ms-type); border-color: var(--ms-rule);
     }
+    // Boost ships the drawer glyphs as external images with fixed ink colours.
+    .drawer-toggler img[src*="sidebar_"], .drawerheader img[src*="sidebar_"] {
+        filter: brightness(0) invert(.92);
+    }
     .moremenu .nav-link, .message-app .btn-link { color: var(--ms-link); }
     .navbar.fixed-top .moremenu .nav-link { color: var(--ms-headtext); }
     .navbar.fixed-top .moremenu .nav-link:hover { color: var(--ms-type); }

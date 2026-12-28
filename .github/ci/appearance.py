@@ -110,6 +110,7 @@ with sync_playwright() as pw:
     assert token(admin, "--ms-headbg") == "#ffe8b2"
     columns = admin.locator(".ms-home-columns")
     assert len(columns.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == 2
+    admin.screenshot(path=out / "two-column-home.png")
     admin.set_viewport_size({"width": 390, "height": 844})
     assert len(columns.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == 1
     expect(admin.locator(".ms-home").get_by_text("Staff archive")).to_be_visible()
