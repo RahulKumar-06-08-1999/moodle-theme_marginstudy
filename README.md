@@ -4,6 +4,12 @@ Margin Study is a free Boost child theme for course-based learning. The dashboar
 
 ![Margin Study dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
+## Appearance and site home development preview
+
+The `feature/appearance-and-home` branch contains the `0.0.2-dev` candidate. Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. The custom home is opt-in. Category links follow Moodle visibility and can use a grid or a list.
+
+The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/feature/appearance-and-home/docs/design-review.md).
+
 ## Install and enable
 
 1. Download the installable **marginstudy-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases).
@@ -20,7 +26,7 @@ Margin Study is a free Boost child theme for course-based learning. The dashboar
 
 ## Scope and privacy
 
-Margin Study targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. A single user preference stores the chosen width and is included in Moodle privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
+Margin Study targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. Moodle stores the chosen reading width and account appearance mode as user preferences and includes them in privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
 
 ## Support
 

@@ -1,6 +1,7 @@
 """Verify the appearance candidate in the disposable site with actual browser sessions."""
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -47,7 +48,7 @@ with sync_playwright() as pw:
     expect(page.locator(".ms-home").get_by_text("Staff archive")).to_have_count(0)
     logo = page.locator(".navbar-brand img.logo")
     expect(logo).to_be_visible()
-    assert logo.evaluate("el => el.complete && el.naturalWidth > 0")
+    assert logo.evaluate("el => el.decode().then(() => el.naturalWidth > 0)"), logo.get_attribute("src")
     expect(page.locator(".ms-home-hero img")).to_be_visible()
     assert page.locator(".ms-home-hero img").evaluate("el => el.complete && el.naturalWidth > 0")
     assert token(page, "--ms-headbg") == "#ece7d9"
@@ -63,9 +64,10 @@ with sync_playwright() as pw:
     page.emulate_media(color_scheme="light")
     mode(page, "dark")
     page.goto(root + "/my/")
-    expect(page.locator("body")).to_have_class(__import__("re").compile(r"ms-mode-dark"))
+    expect(page.locator("body")).to_have_class(re.compile(r"ms-mode-dark"))
     assert token(page, "--ms-paper") == "#161c1e"
     assert token(page, "--ms-headbg") == "#202e34"
+    assert page.locator("nav.navbar.fixed-top").evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(32, 46, 52)"
     assert "nightlogo" in logo.evaluate("(el) => getComputedStyle(el).content")
     page.goto(home)
     page.wait_for_load_state("networkidle")
@@ -96,8 +98,10 @@ with sync_playwright() as pw:
     expect(admin.get_by_label("Enable custom site-home panels")).to_be_checked()
     layout = admin.get_by_label("Category layout", exact=True)
     layout.select_option("list")
+    admin.locator('input[name="s_theme_marginstudy_lightheadbg"]').fill("#ffe8b2")
     admin.get_by_role("button", name="Save changes", exact=True).click()
     admin.goto(home)
     expect(admin.locator(".ms-categories ul.ms-list")).to_be_visible()
+    assert token(admin, "--ms-headbg") == "#ffe8b2"
     expect(admin.locator(".ms-home").get_by_text("Staff archive")).to_be_visible()
     browser.close()

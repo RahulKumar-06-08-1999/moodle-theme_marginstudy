@@ -11,9 +11,14 @@ jobs:
       matrix:
         branch: [MOODLE_405_STABLE, MOODLE_502_STABLE]
         database: [pgsql]
+        install: [fresh]
         include:
           - branch: MOODLE_502_STABLE
             database: mysqli
+            install: fresh
+          - branch: MOODLE_405_STABLE
+            database: pgsql
+            install: upgrade
     services:
       mysql:
         image: ${{ matrix.database == 'mysqli' && 'mysql:8.4' || '' }}
@@ -34,7 +39,7 @@ jobs:
         options: --health-cmd "pg_isready -U moodle" --health-interval 5s --health-timeout 3s --health-retries 12
     steps:
       - uses: actions/checkout@v4
-        with: {path: plugin, persist-credentials: false}
+        with: {path: plugin, persist-credentials: false, fetch-depth: 0}
       - uses: actions/checkout@v4
         with: {repository: moodle/moodle, ref: "${{ matrix.branch }}", path: moodle, persist-credentials: false}
       - uses: shivammathur/setup-php@v2
@@ -53,10 +58,21 @@ jobs:
           echo "::add-mask::$pass"
           echo "STUDY_PASS=$pass" >> "$GITHUB_ENV"
           git -C plugin archive --format=zip --prefix=marginstudy/ HEAD -o "$RUNNER_TEMP/marginstudy.zip"
-          unzip -q "$RUNNER_TEMP/marginstudy.zip" -d "$web/theme"
+          if [ "${{ matrix.install }}" = upgrade ]; then
+            git -C plugin archive --format=zip --prefix=marginstudy/ 26132b75974b3ff83937d6b0ba776ff4d533885f -o "$RUNNER_TEMP/previous.zip"
+            unzip -q "$RUNNER_TEMP/previous.zip" -d "$web/theme"
+          else
+            unzip -q "$RUNNER_TEMP/marginstudy.zip" -d "$web/theme"
+          fi
           cd moodle
           composer install --no-dev --prefer-dist --no-interaction
           php admin/cli/install.php --non-interactive --agree-license --wwwroot=http://127.0.0.1:8000 --dataroot="$RUNNER_TEMP/studydata" --dbtype=${{ matrix.database }} --dbhost=127.0.0.1 --dbname=moodle --dbuser=moodle --dbpass=localci --fullname="Northbank Learning" --shortname="Northbank" --adminuser=admin --adminpass="$pass" --adminemail=admin@example.invalid
+          if [ "${{ matrix.install }}" = upgrade ]; then
+            STUDY_WEB="$web" php ../plugin/.github/ci/upgrade.php before
+            unzip -oq "$RUNNER_TEMP/marginstudy.zip" -d "$web/theme"
+            php admin/cli/upgrade.php --non-interactive
+            STUDY_WEB="$web" php ../plugin/.github/ci/upgrade.php after
+          fi
           php admin/cli/cfg.php --name=theme --set=marginstudy
           php admin/cli/build_theme_css.php --themes=marginstudy
       - name: Test learner and teacher journeys and capture real screens
@@ -70,6 +86,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screens-${{ matrix.branch }}-${{ matrix.database }}
+          name: screens-${{ matrix.branch }}-${{ matrix.database }}-${{ matrix.install }}
           path: screens/
           if-no-files-found: ignore

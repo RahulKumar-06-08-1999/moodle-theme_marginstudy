@@ -61,7 +61,7 @@ if ($ADMIN->fulltree) {
     foreach (['light', 'dark'] as $mode) {
         $settings->add(new admin_setting_heading($prefix . $mode . 'settings', $label($mode . 'settings'), $label('colours_help')));
         foreach (\theme_marginstudy\local\design::colours(null, $mode) as $key => $default) {
-            $add(new admin_setting_configcolourpicker($prefix . $mode . $key, $label('colour' . $key), '', '', null, false));
+            $add(new \theme_marginstudy\admin\hex_colour($prefix . $mode . $key, $label('colour' . $key), '', '', null, false));
         }
     }
 }

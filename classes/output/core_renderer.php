@@ -24,8 +24,16 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /** Prefer this theme's uploaded logo, falling back to Moodle site branding. */
     public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
+        global $CFG;
         $url = $this->page->theme->setting_file_url('headerlogo', 'headerlogo');
-        return $url ? new \moodle_url($url) : parent::get_compact_logo_url($maxwidth, $maxheight);
+        if (!$url) {
+            return parent::get_compact_logo_url($maxwidth, $maxheight);
+        }
+        // Theme file URLs are protocol-relative; moodle_url treats a leading slash as a site path.
+        if (str_starts_with($url, '//')) {
+            $url = parse_url($CFG->wwwroot, PHP_URL_SCHEME) . ':' . $url;
+        }
+        return new \moodle_url($url);
     }
 
     /** Display an accessible appearance picker alongside Moodle's existing controls. */
