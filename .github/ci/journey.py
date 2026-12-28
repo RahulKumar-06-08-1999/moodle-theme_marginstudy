@@ -16,12 +16,14 @@ out.mkdir(exist_ok=True)
 def login(browser, username):
     page = browser.new_page(viewport={"width": 1366, "height": 900})
     page.goto(root + "/login/index.php")
-    token = page.locator('form:has(input[name="password"]) input[name="logintoken"]').input_value()
+    token = page.locator('form:has(#password) input[name="logintoken"]').input_value()
     response = page.request.post(root + "/login/index.php", form={
         "username": username, "password": os.environ["STUDY_PASS"], "logintoken": token,
     })
     assert response.ok
     page.goto(root + "/my/")
+    if page.locator(".ms-desk").count() != 1:
+        print("Dashboard response", page.title(), page.locator("body").inner_text()[:1500])
     expect(page.locator(".ms-desk")).to_be_visible()
     return page
 
