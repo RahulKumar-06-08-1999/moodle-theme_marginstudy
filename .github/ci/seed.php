@@ -21,9 +21,10 @@ require_once($CFG->dirroot . '/user/lib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 \core\session\manager::set_user(get_admin());
+set_config('enablecompletion', 1);
 $course = create_course((object) [
     'category' => $DB->get_field('course_categories', 'id', [], IGNORE_MULTIPLE),
-    'fullname' => 'Field Notes in Ecology', 'shortname' => 'ECO101', 'format' => 'topics',
+    'fullname' => 'Field Notes in Ecology', 'shortname' => 'ECO101', 'format' => 'topics', 'enablecompletion' => 1,
     'summary' => 'Practice observing and recording how a habitat changes over time.', 'summaryformat' => FORMAT_PLAIN,
 ]);
 $instances = enrol_get_instances($course->id, true);
@@ -37,6 +38,7 @@ foreach ([['learner', 'Robin', 'Lane', 'student'], ['tutor', 'Alex', 'Park', 'ed
 $page = add_moduleinfo((object) ['modulename' => 'page', 'module' => $DB->get_field('modules', 'id', ['name' => 'page']),
     'name' => 'Recording your first observation', 'section' => 0, 'visible' => 1, 'intro' => '', 'introformat' => FORMAT_HTML,
     'content' => '<p>Choose a small patch of ground. Record the light, moisture and plants you can observe. Return later and compare your notes.</p>',
+    'completion' => COMPLETION_TRACKING_MANUAL, 'completionexpected' => time() + 2 * DAYSECS,
     'contentformat' => FORMAT_HTML, 'page' => ['itemid' => 0], 'display' => 0, 'printintro' => 0,
     'printlastmodified' => 0], $course);
 file_put_contents(getenv('RUNNER_TEMP') . '/study-fixture.json',

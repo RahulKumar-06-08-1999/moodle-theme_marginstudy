@@ -5,7 +5,7 @@
         <h2>{{#hascourse}}{{{coursename}}}{{/hascourse}}{{^hascourse}}{{#str}}firstvisit, theme_marginstudy{{/str}}{{/hascourse}}</h2>
         {{^hascourse}}<p>{{#str}}firstvisithelp, theme_marginstudy{{/str}}</p>{{/hascourse}}
         <div class="ms-desk-links">
-            <a class="ms-open" href="{{courseurl}}">{{#hascourse}}{{#str}}continuecourse, theme_marginstudy{{/str}}{{/hascourse}}{{^hascourse}}{{#str}}findcourse, theme_marginstudy{{/str}}{{/hascourse}} <span aria-hidden="true">↗</span></a>
+            <a class="ms-open" href="{{courseurl}}">{{#hascourse}}{{#str}}continuecourse, theme_marginstudy{{/str}}{{/hascourse}}{{^hascourse}}{{#str}}findcourse, theme_marginstudy{{/str}}{{/hascourse}} <span aria-hidden="true">→</span></a>
             {{#hascourse}}<a href="{{coursesurl}}">{{#str}}mycourses, theme_marginstudy{{/str}}</a>{{/hascourse}}
             <a href="{{calendarurl}}">{{#str}}calendar, theme_marginstudy{{/str}}</a>
         </div>

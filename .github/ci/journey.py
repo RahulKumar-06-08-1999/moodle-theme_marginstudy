@@ -45,18 +45,23 @@ with sync_playwright() as pw:
     expect(learner.get_by_text("Choose a small patch of ground.", exact=False)).to_be_visible()
     assert learner.locator('#region-main > [role="main"]').evaluate("(el) => getComputedStyle(el).maxWidth") != "none"
     learner.locator(".ms-tools").get_by_role("link", name="Course home").click()
+    learner.wait_for_load_state("networkidle")
     learner.screenshot(path=out / "course.png")
     learner.goto(root + "/my/")
     expect(desk.get_by_role("heading", name="Field Notes in Ecology")).to_be_visible()
     desk.get_by_role("link", name="Open course").click()
     assert learner.url.split("#")[0] == course
     learner.goto(root + "/my/")
+    learner.wait_for_load_state("networkidle")
+    expect(learner.locator('[data-region="event-list-loading-placeholder"]:visible')).to_have_count(0, timeout=20000)
     learner.screenshot(path=out / "dashboard.png")
     learner.screenshot(path=out / "screenshot.jpg", type="jpeg", quality=85)
     learner.set_viewport_size({"width": 390, "height": 844})
     learner.reload()
     expect(desk.get_by_role("link", name="Open course")).to_be_visible()
     assert learner.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    learner.wait_for_load_state("networkidle")
+    expect(learner.locator('[data-region="event-list-loading-placeholder"]:visible')).to_have_count(0, timeout=20000)
     learner.screenshot(path=out / "mobile.png")
     desk.get_by_role("link", name="Calendar").click()
     assert "/calendar/" in learner.url

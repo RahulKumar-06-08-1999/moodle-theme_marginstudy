@@ -119,6 +119,24 @@ body {
 body:has(.ms-reading) #region-main > [role="main"] { max-width: 72ch; margin-inline: auto; }
 .block.card { border: 1px solid var(--ms-rule); border-top: .22rem solid var(--ms-ink); border-radius: .3rem; }
 .course-content .sectionname { color: var(--ms-ink); }
+.course-content .course-section > .section-item {
+    background: var(--ms-sheet);
+    border-inline-start: .25rem solid var(--ms-ink);
+    border-radius: .3rem;
+}
+.pagelayout-mycourses .dashboard-card {
+    background-color: var(--ms-sheet);
+    border: 1px solid var(--ms-rule);
+    border-radius: .35rem;
+    overflow: hidden;
+}
+.pagelayout-mycourses .dashboard-card .coursename {
+    color: var(--ms-ink);
+    font-family: Georgia, Cambria, serif;
+    font-size: 1.15rem;
+}
+.drawer .courseindex .courseindex-item.pageitem { background-color: var(--ms-ink); }
+.pagelayout-course #region-main, .pagelayout-incourse #region-main { background: var(--ms-sheet); }
 .pagelayout-login #page {
     background-color: var(--ms-paper);
     background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(46,70,52,.09) 31px, rgba(46,70,52,.09) 32px);
