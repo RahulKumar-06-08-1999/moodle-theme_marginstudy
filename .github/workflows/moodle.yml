@@ -92,6 +92,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success() && matrix.branch == 'MOODLE_405_STABLE' && matrix.database == 'pgsql' && matrix.install == 'fresh'
         with:
-          name: marginstudy-preview-package
+          name: marginstudy-install-package
           path: ${{ runner.temp }}/marginstudy.zip
           if-no-files-found: error

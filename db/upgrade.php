@@ -13,8 +13,8 @@ defined('MOODLE_INTERNAL') || die();
 
 /** The initial version has no database schema. */
 function xmldb_theme_marginstudy_upgrade($oldversion): bool {
-    if ($oldversion < 2026122801) {
-        upgrade_plugin_savepoint(true, 2026122801, 'theme', 'marginstudy');
+    if ($oldversion < 2026122802) {
+        upgrade_plugin_savepoint(true, 2026122802, 'theme', 'marginstudy');
     }
     return true;
 }

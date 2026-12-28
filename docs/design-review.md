@@ -1,6 +1,6 @@
-# Appearance and site home preview
+# Appearance and site home
 
-This candidate builds on the public Margin Study beta. The existing Moodle Marketplace submission is separate from this branch.
+The Margin Study beta includes configurable appearance, site-home panels and course categories.
 
 ## What informed the design
 

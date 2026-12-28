@@ -4,18 +4,18 @@ Margin Study is a free Boost child theme for course-based learning. The dashboar
 
 ![Margin Study dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
-## Appearance and site home development preview
+## Appearance and site home
 
-The `feature/appearance-and-home` branch contains the `0.0.2-dev` candidate. Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. Sections can be stacked or paired on wide screens and collapse to one column on mobile. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
+Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. Sections can be stacked or paired on wide screens and collapse to one column on mobile. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
 
-The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/feature/appearance-and-home/docs/design-review.md).
+The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/main/docs/design-review.md).
 
 ## Install and enable
 
 1. Download the installable **marginstudy-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases).
 2. In **Site administration → Plugins → Install plugins**, upload the ZIP and complete notifications. For a manual install place the `marginstudy` directory under the Moodle web root's `theme` directory.
 3. Open **Site administration → Appearance → Themes**, select **Margin Study** and confirm. Select the previously used theme to switch back.
-4. In the Margin Study settings, choose Pine, Indigo or Plum ink. Theme CSS is rebuilt when the setting changes.
+4. In the Margin Study settings, choose a preset or customise the 22 light and 22 dark colours. Configure the logos, category layout and optional site-home panels.
 
 ## Try the theme
 
