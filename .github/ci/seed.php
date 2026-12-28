@@ -23,6 +23,8 @@ require_once($CFG->dirroot . '/course/modlib.php');
 \core\session\manager::set_user(get_admin());
 set_config('enablecompletion', 1);
 set_config('defaulthomepage', HOMEPAGE_SITE);
+// Exercise a public catalogue. The installed theme leaves the site's access policy to Moodle.
+set_config('forcelogin', 0);
 if ($CFG->branch >= 502) {
     set_config('enablemyhome', 1);
 }

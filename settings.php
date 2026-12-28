@@ -11,6 +11,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Core initially hides each theme settings page until its theme opts into the administration tree.
+$settings->hidden = false;
 if ($ADMIN->fulltree) {
     $component = 'theme_marginstudy';
     $prefix = $component . '/';
