@@ -38,7 +38,7 @@ final class homepage {
                         ['action' => (new \moodle_url('/course/search.php'))->out(false)]);
                     break;
                 case 'categories':
-                    $panels[] = self::categories($output, $theme, 0);
+                    $panels[] = self::categories($output, $theme, 0, true);
                     break;
                 case 'one':
                 case 'two':
@@ -57,10 +57,27 @@ final class homepage {
     }
 
     /** Moodle's course category API supplies children visible to the current viewer. */
-    public static function categories($output, \theme_config $theme, int $parent): string {
+    public static function categories($output, \theme_config $theme, int $parent, bool $home = false): string {
         $settings = $theme->settings;
         $limit = min(24, max(1, (int) ($settings->categorylimit ?? 6)));
-        $categories = \core_course_category::get($parent)->get_children(['limit' => $limit]);
+        $selection = $home ? trim((string) ($settings->homecategories ?? '')) : '';
+        if ($selection === '') {
+            $categories = \core_course_category::get($parent)->get_children(['limit' => $limit]);
+        } else {
+            $categories = [];
+            foreach (array_unique(explode(',', $selection)) as $id) {
+                if (!ctype_digit($id) || (int) $id < 1) {
+                    continue;
+                }
+                $category = \core_course_category::get((int) $id, IGNORE_MISSING);
+                if ($category) {
+                    $categories[] = $category;
+                    if (count($categories) >= $limit) {
+                        break;
+                    }
+                }
+            }
+        }
         if (!$categories) {
             return '';
         }

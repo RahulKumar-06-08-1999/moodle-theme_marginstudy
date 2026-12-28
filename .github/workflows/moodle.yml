@@ -89,3 +89,9 @@ jobs:
           name: screens-${{ matrix.branch }}-${{ matrix.database }}-${{ matrix.install }}
           path: screens/
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: success() && matrix.branch == 'MOODLE_405_STABLE' && matrix.database == 'pgsql' && matrix.install == 'fresh'
+        with:
+          name: marginstudy-preview-package
+          path: ${{ runner.temp }}/marginstudy.zip
+          if-no-files-found: error

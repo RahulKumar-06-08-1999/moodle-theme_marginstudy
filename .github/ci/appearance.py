@@ -29,7 +29,7 @@ def signed_in(browser, name):
 def mode(page, value):
     control = page.locator(".ms-mode")
     control.locator("summary").click()
-    control.get_by_label("Appearance", exact=True).select_option(value)
+    control.get_by_role("combobox", name="Appearance", exact=True).select_option(value)
     control.get_by_role("button", name="Save changes").click()
     page.wait_for_load_state("networkidle")
 
@@ -42,10 +42,12 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"), args=["--no-sandbox"])
     page = signed_in(browser, "learner")
     panels = page.locator(".ms-home > [data-panel]")
-    assert panels.evaluate_all("(els) => els.map(e => e.dataset.panel)") == ["hero", "categories", "content", "search"]
+    order = panels.evaluate_all("(els) => els.map(e => e.dataset.panel)")
+    assert order == ["hero", "categories", "content", "search"], (order, page.title(), page.locator("body").inner_text()[:1300])
     expect(page.get_by_role("heading", name="Northbank Field School")).to_be_visible()
     expect(page.locator(".ms-home").get_by_text("Fieldwork desk", exact=True)).to_be_visible()
     expect(page.locator(".ms-home").get_by_text("Staff archive")).to_have_count(0)
+    expect(page.locator(".ms-home").get_by_role("link", name="Ecology lab")).to_be_visible()
     logo = page.locator(".navbar-brand img.logo")
     expect(logo).to_be_visible()
     assert logo.evaluate("el => el.decode().then(() => el.naturalWidth > 0)"), logo.get_attribute("src")

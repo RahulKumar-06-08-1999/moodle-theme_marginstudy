@@ -22,12 +22,13 @@ require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 \core\session\manager::set_user(get_admin());
 set_config('enablecompletion', 1);
+set_config('defaulthomepage', HOMEPAGE_SITE);
 $field = \core_course_category::create(['name' => 'Field sciences']);
 $lab = \core_course_category::create(['name' => 'Ecology lab', 'parent' => $field->id]);
 \core_course_category::create(['name' => 'Hidden lab', 'parent' => $field->id, 'visible' => 0]);
-\core_course_category::create(['name' => 'Staff archive', 'visible' => 0]);
-\core_course_category::create(['name' => 'Design and craft']);
-$values = ['homeenabled' => 1, 'slot1' => 'hero', 'slot2' => 'categories', 'slot3' => 'one', 'slot4' => 'search',
+$staff = \core_course_category::create(['name' => 'Staff archive', 'visible' => 0]);
+$craft = \core_course_category::create(['name' => 'Design and craft']);
+$values = ['homecategories' => implode(',', [$field->id, $lab->id, $staff->id, $craft->id]), 'homeenabled' => 1, 'slot1' => 'hero', 'slot2' => 'categories', 'slot3' => 'one', 'slot4' => 'search',
     'slot5' => 'one', 'hometitle' => 'Northbank Field School', 'homeintro' => 'Explore the field sciences and find your next course.',
     'titleone' => 'Fieldwork desk', 'contentone' => '<p>Bring a notebook to the next field session.</p>',
     'lightheadbg' => '#ece7d9', 'darkheadbg' => '#202e34'];

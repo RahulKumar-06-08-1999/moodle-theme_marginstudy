@@ -52,6 +52,8 @@ if ($ADMIN->fulltree) {
     }
 
     $settings->add(new admin_setting_heading($prefix . 'cataloguesettings', $label('categoryheading'), ''));
+    $add(new admin_setting_configmultiselect($prefix . 'homecategories', $label('homecategories'), $label('homecategories_help'),
+        [], \core_course_category::make_categories_list()));
     $add(new admin_setting_configcheckbox($prefix . 'categorypages', $label('categorypages'), '', 1));
     $add(new admin_setting_configselect($prefix . 'categorylayout', $label('categorylayout'), '', 'grid',
         ['grid' => $label('grid'), 'list' => $label('list')]));

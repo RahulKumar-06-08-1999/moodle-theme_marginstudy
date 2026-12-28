@@ -111,4 +111,24 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
     .ms-home-hero h2 { font-size: 1.8rem; }
     .ms-mode-panel { position: fixed; top: var(--navbar-height, 3.75rem); inset-inline-end: .75rem; }
 }
+/* Boost 4.5 still uses fixed Bootstrap colours for utility classes and native controls. */
+@mixin marginstudy-night-widgets {
+    .bg-white, .bg-light { background-color: var(--ms-sheet) !important; }
+    .text-dark, .text-body, .text-muted { color: var(--ms-type) !important; }
+    .secondary-navigation, .secondary-navigation .moremenu,
+    .message-app, .popover-header, .modal-header, .modal-footer,
+    .drawer-toggles .btn, .breadcrumb, .activity-item {
+        background-color: var(--ms-sheet); color: var(--ms-type); border-color: var(--ms-rule);
+    }
+    .moremenu .nav-link, .message-app .btn-link { color: var(--ms-link); }
+    .navbar.fixed-top .moremenu .nav-link { color: var(--ms-headtext); }
+    .navbar.fixed-top .moremenu .nav-link:hover { color: var(--ms-type); }
+    .list-group-item:hover, .secondary-navigation .moremenu .nav-link:hover,
+    .courseindex-item:hover, .page-link { background-color: var(--ms-tint); color: var(--ms-type); }
+    .dropdown-item.active, .page-item.active .page-link { color: var(--ms-onink); background-color: var(--ms-ink); }
+    .form-control::placeholder, .ms-home-search input::placeholder { color: var(--ms-type); opacity: .75; }
+    .table-striped tbody tr:nth-of-type(odd) { background: var(--ms-tint); color: var(--ms-type); }
+}
+body.ms-mode-dark { @include marginstudy-night-widgets; }
+@media (prefers-color-scheme: dark) { body.ms-mode-system { @include marginstudy-night-widgets; } }
 @media print { .ms-mode { display: none; } }
