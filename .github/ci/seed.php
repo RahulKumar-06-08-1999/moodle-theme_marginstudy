@@ -36,7 +36,8 @@ foreach ([['learner', 'Robin', 'Lane', 'student'], ['tutor', 'Alex', 'Park', 'ed
 }
 $page = add_moduleinfo((object) ['modulename' => 'page', 'module' => $DB->get_field('modules', 'id', ['name' => 'page']),
     'name' => 'Recording your first observation', 'section' => 0, 'visible' => 1, 'intro' => '', 'introformat' => FORMAT_HTML,
-    'page' => ['text' => '<p>Choose a small patch of ground. Record the light, moisture and plants you can observe. Return later and compare your notes.</p>',
-        'format' => FORMAT_HTML, 'itemid' => 0], 'display' => 0], $course);
+    'content' => '<p>Choose a small patch of ground. Record the light, moisture and plants you can observe. Return later and compare your notes.</p>',
+    'contentformat' => FORMAT_HTML, 'page' => ['itemid' => 0], 'display' => 0, 'printintro' => 0,
+    'printlastmodified' => 0], $course);
 file_put_contents(getenv('RUNNER_TEMP') . '/study-fixture.json',
     json_encode(['course' => $course->id, 'activity' => $page->coursemodule]));
