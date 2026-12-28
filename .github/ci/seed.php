@@ -22,8 +22,25 @@ require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
 \core\session\manager::set_user(get_admin());
 set_config('enablecompletion', 1);
+$field = \core_course_category::create(['name' => 'Field sciences']);
+$lab = \core_course_category::create(['name' => 'Ecology lab', 'parent' => $field->id]);
+\core_course_category::create(['name' => 'Hidden lab', 'parent' => $field->id, 'visible' => 0]);
+\core_course_category::create(['name' => 'Staff archive', 'visible' => 0]);
+\core_course_category::create(['name' => 'Design and craft']);
+$values = ['homeenabled' => 1, 'slot1' => 'hero', 'slot2' => 'categories', 'slot3' => 'one', 'slot4' => 'search',
+    'slot5' => 'one', 'hometitle' => 'Northbank Field School', 'homeintro' => 'Explore the field sciences and find your next course.',
+    'titleone' => 'Fieldwork desk', 'contentone' => '<p>Bring a notebook to the next field session.</p>',
+    'lightheadbg' => '#ece7d9', 'darkheadbg' => '#202e34'];
+foreach ($values as $name => $value) {
+    set_config($name, $value, 'theme_marginstudy');
+}
+require_once(__DIR__ . '/brand.php');
+study_fixture_image('headerlogo', false);
+study_fixture_image('nightlogo', false, true);
+study_fixture_image('homeimage', true);
+theme_reset_all_caches();
 $course = create_course((object) [
-    'category' => $DB->get_field('course_categories', 'id', [], IGNORE_MULTIPLE),
+    'category' => $lab->id,
     'fullname' => 'Field Notes in Ecology', 'shortname' => 'ECO101', 'format' => 'topics', 'enablecompletion' => 1,
     'summary' => 'Practice observing and recording how a habitat changes over time.', 'summaryformat' => FORMAT_PLAIN,
 ]);

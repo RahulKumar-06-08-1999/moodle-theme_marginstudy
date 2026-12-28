@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Colour palettes and styles for the workbook layout.
+ * Theme colours and public branding files.
  *
  * @package    theme_marginstudy
  * @copyright  2026 Rahul Kumar
@@ -11,22 +11,30 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-/** Return the selected ink and light paper tint for the published palettes. */
-function theme_marginstudy_palette(theme_config $theme): array {
-    $palettes = ['pine' => ['#184f46', '#e2eee5'], 'indigo' => ['#343c74', '#e8e9f5'],
-        'plum' => ['#633e58', '#f1e6ed']];
-    return $palettes[$theme->settings->palette ?? 'pine'] ?? $palettes['pine'];
-}
-
-/** Set Boost's primary colour before its default variables are evaluated. */
+/** Set the light ink in the compiled Boost preset for widgets without runtime theme support. */
 function theme_marginstudy_get_pre_scss(theme_config $theme): string {
-    [$ink] = theme_marginstudy_palette($theme);
-    return '$primary: ' . $ink . ";\n";
+    $colours = \theme_marginstudy\local\design::colours($theme->settings, 'light');
+    return '$primary: ' . $colours['ink'] . ";\n";
 }
 
-/** Append the original theme styles after the parent preset. */
+/** Supply runtime tokens for the browser preference and explicit account overrides. */
 function theme_marginstudy_get_extra_scss(theme_config $theme): string {
-    [$ink, $tint] = theme_marginstudy_palette($theme);
-    return ":root { --ms-ink: $ink; --ms-tint: $tint; }\n" .
-        file_get_contents(__DIR__ . '/scss/workbook.scss');
+    $light = \theme_marginstudy\local\design::variables($theme->settings, 'light');
+    $dark = \theme_marginstudy\local\design::variables($theme->settings, 'dark');
+    $nightlogo = $theme->setting_file_url('nightlogo', 'nightlogo');
+    if ($nightlogo) {
+        $url = json_encode($nightlogo, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+        $dark .= "--ms-night-logo: url($url);";
+    }
+    return ":root { $light }\nbody.ms-mode-dark { $dark }\n" .
+        "@media (prefers-color-scheme: dark) { body.ms-mode-system { $dark } }\n" .
+        file_get_contents(__DIR__ . '/scss/workbook.scss') . "\n" . file_get_contents(__DIR__ . '/scss/design.scss');
+}
+
+/** Serve only public files uploaded to a supported theme setting in the system context. */
+function theme_marginstudy_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, ['headerlogo', 'nightlogo', 'homeimage'], true)) {
+        return false;
+    }
+    return theme_config::load('marginstudy')->setting_file_serve($filearea, $args, $forcedownload, $options);
 }

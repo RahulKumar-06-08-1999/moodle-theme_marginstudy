@@ -1,0 +1,15 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<details class="ms-mode">
+    <summary aria-label="{{#str}}appearance, theme_marginstudy{{/str}}" title="{{#str}}appearance, theme_marginstudy{{/str}}">
+        <span aria-hidden="true">◐</span>
+    </summary>
+    <form class="ms-mode-panel" action="{{action}}" method="post">
+        <label for="ms-choice">{{#str}}appearance, theme_marginstudy{{/str}}</label>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="returnurl" value="{{returnurl}}">
+        <select id="ms-choice" name="mode">
+            {{#modes}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/modes}}
+        </select>
+        <button class="btn btn-primary" type="submit">{{#str}}savechanges{{/str}}</button>
+    </form>
+</details>

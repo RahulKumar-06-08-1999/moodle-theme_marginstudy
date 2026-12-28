@@ -12,8 +12,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_marginstudy';
-$plugin->version = 2026122800;
-$plugin->release = '0.0.1-beta';
+$plugin->version = 2026122801;
+$plugin->release = '0.0.2-dev';
 $plugin->requires = 2024100700;
-$plugin->maturity = MATURITY_BETA;
+$plugin->maturity = MATURITY_ALPHA;
 $plugin->dependencies = ['theme_boost' => 2024100700];

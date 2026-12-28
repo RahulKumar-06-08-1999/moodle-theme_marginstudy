@@ -1,0 +1,114 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+body {
+    --bs-body-bg: var(--ms-paper);
+    --bs-body-color: var(--ms-type);
+    --bs-emphasis-color: var(--ms-heading);
+    --bs-heading-color: var(--ms-heading);
+    --bs-link-color: var(--ms-link);
+    --bs-link-hover-color: var(--ms-link);
+    --bs-border-color: var(--ms-rule);
+    --bs-secondary-bg: var(--ms-tint);
+    --bs-tertiary-bg: var(--ms-sheet);
+    --bs-secondary-color: var(--ms-type);
+    --bs-primary: var(--ms-ink);
+}
+#page, #page-wrapper, #page.drawers, #page-content { background-color: var(--ms-paper); }
+#region-main, #page.drawers .main-inner, .card, .drawer, .drawercontent, .drawerheader,
+.pagelayout-login .login-container, .modal-content, .dropdown-menu, .popover, .popover-body,
+.list-group-item, .generaltable, .table, .coursebox, .course-section .section-item {
+    color: var(--ms-type);
+    background-color: var(--ms-sheet);
+    border-color: var(--ms-rule);
+}
+.card, .popover, .dropdown-menu, .table {
+    --bs-card-bg: var(--ms-sheet);
+    --bs-card-color: var(--ms-type);
+    --bs-dropdown-bg: var(--ms-sheet);
+    --bs-dropdown-link-color: var(--ms-type);
+    --bs-dropdown-link-hover-bg: var(--ms-tint);
+    --bs-dropdown-link-hover-color: var(--ms-type);
+    --bs-table-color: var(--ms-type);
+    --bs-table-bg: var(--ms-sheet);
+}
+h1, h2, h3, h4, h5, h6, #page-header h1, .block .card-title, .course-content .sectionname { color: var(--ms-heading); }
+a:not(.btn):not(.badge), .courseindex .courseindex-item .courseindex-link { color: var(--ms-link); }
+#page-header a, .coursebox .coursename a { color: var(--ms-link); }
+.navbar.fixed-top { background: var(--ms-headbg) !important; color: var(--ms-headtext); }
+.navbar.fixed-top .navbar-brand, .navbar.fixed-top .nav-link, .navbar.fixed-top .nav-link.active,
+.navbar.fixed-top .navbar-toggler, .navbar.fixed-top .usermenu .dropdown-toggle, .navbar.fixed-top .btn-link {
+    color: var(--ms-headtext);
+}
+.navbar.fixed-top .moremenu .nav-link:hover, .navbar.fixed-top .moremenu .nav-link:focus,
+.dropdown-item:focus, .dropdown-item:hover { background: var(--ms-tint); color: var(--ms-type); }
+.navbar .logo { content: var(--ms-night-logo, normal); max-width: 10rem; max-height: 2.3rem; object-fit: contain; }
+#page-footer, #page-footer .footer-content-popover, #page-footer .footer-section {
+    background-color: var(--ms-footbg);
+    color: var(--ms-foottext);
+}
+#page-footer a:not(.btn) { color: var(--ms-foottext); text-decoration: underline; }
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--ms-ink);
+    border-color: var(--ms-ink);
+    color: var(--ms-onink);
+}
+.btn-primary:hover { text-decoration: underline; }
+.btn-secondary, .btn-outline-secondary { background-color: var(--ms-sheet); color: var(--ms-type); border-color: var(--ms-rule); }
+.form-control, .custom-select, .form-select, .ms-home-search input, .ms-mode-panel select {
+    background-color: var(--ms-sheet); color: var(--ms-type); border: 1px solid var(--ms-rule);
+}
+.form-control:focus, .form-select:focus { background-color: var(--ms-sheet); color: var(--ms-type); }
+.ms-desk, .ms-desk h2, .ms-desk .ms-desk-links a { color: var(--ms-onink); }
+.ms-desk .ms-desk-links .ms-open { background: var(--ms-sheet); color: var(--ms-link); }
+.ms-tools a, .ms-tools button { color: var(--ms-link); }
+.drawer .courseindex .courseindex-item.pageitem a { color: var(--ms-onink); }
+.dropdown-item, .dropdown-menu .dropdown-item { color: var(--ms-type); }
+body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
+.ms-mode { align-self: center; position: relative; margin-inline: .25rem; }
+.ms-mode summary {
+    cursor: pointer; list-style: none; display: grid; place-items: center; min-width: 2.4rem; min-height: 2.4rem;
+    border: 1px solid transparent; border-radius: 50%; color: var(--ms-headtext);
+}
+.ms-mode summary::-webkit-details-marker { display: none; }
+.ms-mode summary span { font-size: 1.35rem; line-height: 1; }
+.ms-mode summary:hover, .ms-mode[open] summary { border-color: currentColor; }
+.ms-mode-panel {
+    position: absolute; z-index: 1060; inset-inline-end: 0; top: 100%; display: grid; gap: .6rem;
+    background: var(--ms-sheet); color: var(--ms-type); padding: 1rem; width: 12rem;
+    border: 1px solid var(--ms-rule); border-radius: .35rem; box-shadow: 0 .4rem 1rem rgba(0,0,0,.15);
+}
+.ms-mode-panel label { margin: 0; font-weight: 650; }
+.ms-mode-panel select { width: 100%; padding: .45rem; }
+.ms-home { display: grid; gap: 1rem; margin-block: .5rem 1.5rem; }
+.ms-home-hero, .ms-home-search, .ms-content, .ms-categories {
+    padding: 1.25rem; background: var(--ms-sheet); color: var(--ms-type);
+    border: 1px solid var(--ms-rule); border-radius: .4rem; overflow-wrap: anywhere;
+}
+.ms-home-hero { background: var(--ms-tint); border-inline-start: .35rem solid var(--ms-ink); }
+.ms-home-hero h2, .ms-home .ms-content h2, .ms-categories h2 {
+    color: var(--ms-heading); font: 600 1.6rem/1.2 Georgia, Cambria, serif; margin: 0;
+}
+.ms-home-hero h2 { font-size: 2.4rem; }
+.ms-home-hero p { max-width: 65ch; margin: .65rem 0 0; }
+.ms-illustrated { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 1rem; }
+.ms-illustrated img { width: 100%; max-height: 15rem; object-fit: cover; border-radius: .23rem; }
+.ms-content h2 { margin-bottom: .7rem; }
+.ms-content > :last-child { margin-bottom: 0; }
+.ms-content img { max-width: 100%; height: auto; }
+.ms-home-search label { display: block; font-weight: 650; }
+.ms-home-search div { display: flex; gap: .5rem; }
+.ms-home-search input { flex: 1; min-width: 0; border-radius: .25rem; padding: .35rem .6rem; }
+.ms-catalogue-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.ms-categories ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); list-style: none; gap: .6rem; padding: 0; margin: .8rem 0 0; }
+.ms-categories ul.ms-list { grid-template-columns: 1fr; }
+.ms-categories li a {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem; height: 100%; padding: .8rem 1rem;
+    border: 1px solid var(--ms-rule); border-radius: .25rem; background: var(--ms-tint); color: var(--ms-link);
+}
+@media (max-width: 767px) {
+    .navbar .navbar-brand:has(.logo) { display: flex !important; margin-inline-end: .25rem !important; }
+    .navbar .logo { max-width: 3.6rem; height: auto; max-height: 1.6rem; }
+    .ms-illustrated, .ms-categories ul { grid-template-columns: 1fr; }
+    .ms-home-hero h2 { font-size: 1.8rem; }
+    .ms-mode-panel { position: fixed; top: var(--navbar-height, 3.75rem); inset-inline-end: .75rem; }
+}
+@media print { .ms-mode { display: none; } }

@@ -1,0 +1,64 @@
+<?php
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+/**
+ * Theme-wide colours and appearance preferences.
+ *
+ * @package    theme_marginstudy
+ * @copyright  2026 Rahul Kumar
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+namespace theme_marginstudy\local;
+
+/** Shared setting keys, fallbacks and CSS output. */
+final class design {
+    /** Resolve a colour scheme, keeping existing ink presets when overrides are empty. */
+    public static function colours($settings, string $mode): array {
+        $palettes = ['pine' => ['#184f46', '#e2eee5', '#9ad9c3'], 'indigo' => ['#343c74', '#e8e9f5', '#b5bffe'],
+            'plum' => ['#633e58', '#f1e6ed', '#e6b5d4']];
+        [$ink, $tint, $nightink] = $palettes[$settings->palette ?? 'pine'] ?? $palettes['pine'];
+        $base = $mode === 'dark'
+            ? ['paper' => '#161c1e', 'sheet' => '#22292c', 'type' => '#edf1ec', 'heading' => '#f0f5eb',
+                'link' => $nightink, 'ink' => $nightink, 'onink' => '#172424', 'tint' => '#303c3d',
+                'rule' => '#536063', 'headbg' => '#1c2426', 'headtext' => '#edf1ec', 'footbg' => '#1c2426',
+                'foottext' => '#edf1ec', 'focus' => '#ffcf81']
+            : ['paper' => '#f6f4ee', 'sheet' => '#fffefa', 'type' => '#242b29', 'heading' => $ink,
+                'link' => $ink, 'ink' => $ink, 'onink' => '#ffffff', 'tint' => $tint,
+                'rule' => '#cbc9be', 'headbg' => '#fffefa', 'headtext' => '#242b29', 'footbg' => '#fffefa',
+                'foottext' => '#242b29', 'focus' => '#215a95'];
+        foreach ($base as $key => $default) {
+            $value = $settings->{$mode . $key} ?? '';
+            if (preg_match('/^#[0-9a-f]{6}$/iD', $value)) {
+                $base[$key] = $value;
+            } else if (preg_match('/^#([0-9a-f])([0-9a-f])([0-9a-f])$/iD', $value)) {
+                $base[$key] = preg_replace('/^#(.)(.)(.)$/', '#$1$1$2$2$3$3', $value);
+            }
+        }
+        return $base;
+    }
+
+    /** Emit properties from validated hex codes only. */
+    public static function variables($settings, string $mode): string {
+        $css = "color-scheme: $mode;\n";
+        foreach (self::colours($settings, $mode) as $name => $value) {
+            $css .= "--ms-$name: $value;\n";
+        }
+        return $css;
+    }
+
+    /** Account choice for a signed-in user, and a session choice for a visitor. */
+    public static function choice(): string {
+        global $SESSION;
+        $choice = isloggedin() && !isguestuser() ? get_user_preferences('theme_marginstudy_mode', 'site')
+            : ($SESSION->theme_marginstudy_mode ?? 'site');
+        return in_array($choice, ['system', 'dark', 'light'], true) ? $choice : 'site';
+    }
+
+    /** Apply the site default if the visitor has no explicit preference. */
+    public static function mode($settings): string {
+        $choice = self::choice();
+        $mode = $choice === 'site' ? ($settings->defaultmode ?? 'system') : $choice;
+        return in_array($mode, ['light', 'dark'], true) ? $mode : 'system';
+    }
+}

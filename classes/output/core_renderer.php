@@ -13,14 +13,51 @@ namespace theme_marginstudy\output;
 
 /** Keep all standard Boost header controls and add contextual study tools. */
 class core_renderer extends \theme_boost\output\core_renderer {
+    /** Add the resolved colour scheme before Moodle emits the body element. */
+    public function body_attributes($additionalclasses = []) {
+        if (!is_array($additionalclasses)) {
+            $additionalclasses = explode(' ', $additionalclasses);
+        }
+        $additionalclasses[] = 'ms-mode-' . \theme_marginstudy\local\design::mode($this->page->theme->settings);
+        return parent::body_attributes($additionalclasses);
+    }
+
+    /** Prefer this theme's uploaded logo, falling back to Moodle site branding. */
+    public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
+        $url = $this->page->theme->setting_file_url('headerlogo', 'headerlogo');
+        return $url ? new \moodle_url($url) : parent::get_compact_logo_url($maxwidth, $maxheight);
+    }
+
+    /** Display an accessible appearance picker alongside Moodle's existing controls. */
+    public function navbar_plugin_output() {
+        $selected = \theme_marginstudy\local\design::choice();
+        $modes = [];
+        foreach (['site', 'system', 'light', 'dark'] as $mode) {
+            $modes[] = ['value' => $mode, 'label' => get_string('mode' . $mode, 'theme_marginstudy'),
+                'selected' => $mode === $selected];
+        }
+        $returnurl = new \moodle_url($this->page->url);
+        $returnurl->remove_params('sesskey');
+        return $this->render_from_template('theme_marginstudy/mode',
+            ['modes' => $modes, 'sesskey' => sesskey(), 'returnurl' => $returnurl->out_as_local_url(false),
+                'action' => (new \moodle_url('/theme/marginstudy/mode.php'))->out(false)]) . parent::navbar_plugin_output();
+    }
+
     /** Append the components on personal dashboard, course and activity entry pages. */
     public function full_header() {
         global $CFG, $USER;
         $header = parent::full_header();
+        $page = $this->page;
+        if ($page->pagelayout === 'frontpage' && !empty($page->theme->settings->homeenabled)) {
+            return $header . \theme_marginstudy\local\homepage::render($this, $page->theme);
+        }
+        if ($page->pagelayout === 'coursecategory' && ($page->theme->settings->categorypages ?? 1)) {
+            $parent = $page->context->contextlevel == CONTEXT_COURSECAT ? $page->context->instanceid : 0;
+            return $header . \theme_marginstudy\local\homepage::categories($this, $page->theme, (int) $parent);
+        }
         if (!isloggedin() || isguestuser()) {
             return $header;
         }
-        $page = $this->page;
         if ($page->pagetype === 'my-index' && $page->pagelayout === 'mydashboard') {
             require_once($CFG->dirroot . '/course/lib.php');
             $recent = course_get_recent_courses($USER->id, 1);

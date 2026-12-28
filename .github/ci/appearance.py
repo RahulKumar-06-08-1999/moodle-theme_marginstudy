@@ -1,0 +1,103 @@
+"""Verify the appearance candidate in the disposable site with actual browser sessions."""
+import json
+import os
+import shutil
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+root = "http://127.0.0.1:8000"
+home = root + "/?redirect=0"
+fixture = json.loads((Path(os.environ["RUNNER_TEMP"]) / "study-fixture.json").read_text())
+out = Path("screens")
+out.mkdir(exist_ok=True)
+
+
+def signed_in(browser, name):
+    page = browser.new_page(viewport={"width": 1366, "height": 900}, color_scheme="light")
+    page.goto(root + "/login/index.php")
+    token = page.locator('form:has(#password) input[name="logintoken"]').input_value()
+    response = page.request.post(root + "/login/index.php", form={
+        "username": name, "password": os.environ["STUDY_PASS"], "logintoken": token,
+    })
+    assert response.ok
+    page.goto(home)
+    return page
+
+
+def mode(page, value):
+    control = page.locator(".ms-mode")
+    control.locator("summary").click()
+    control.get_by_label("Appearance", exact=True).select_option(value)
+    control.get_by_role("button", name="Save changes").click()
+    page.wait_for_load_state("networkidle")
+
+
+def token(page, name):
+    return page.locator("body").evaluate("(el, key) => getComputedStyle(el).getPropertyValue(key).trim()", name)
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"), args=["--no-sandbox"])
+    page = signed_in(browser, "learner")
+    panels = page.locator(".ms-home > [data-panel]")
+    assert panels.evaluate_all("(els) => els.map(e => e.dataset.panel)") == ["hero", "categories", "content", "search"]
+    expect(page.get_by_role("heading", name="Northbank Field School")).to_be_visible()
+    expect(page.locator(".ms-home").get_by_text("Fieldwork desk", exact=True)).to_be_visible()
+    expect(page.locator(".ms-home").get_by_text("Staff archive")).to_have_count(0)
+    logo = page.locator(".navbar-brand img.logo")
+    expect(logo).to_be_visible()
+    assert logo.evaluate("el => el.complete && el.naturalWidth > 0")
+    expect(page.locator(".ms-home-hero img")).to_be_visible()
+    assert page.locator(".ms-home-hero img").evaluate("el => el.complete && el.naturalWidth > 0")
+    assert token(page, "--ms-headbg") == "#ece7d9"
+    page.screenshot(path=out / "custom-home.png")
+    page.locator(".ms-categories").get_by_role("link", name="Field sciences").click()
+    expect(page.locator(".ms-categories").get_by_role("link", name="Ecology lab")).to_be_visible()
+    expect(page.locator(".ms-categories").get_by_text("Hidden lab")).to_have_count(0)
+    page.screenshot(path=out / "category.png")
+    page.emulate_media(color_scheme="dark")
+    assert token(page, "--ms-paper") == "#161c1e"
+    mode(page, "light")
+    assert token(page, "--ms-paper") == "#f6f4ee"
+    page.emulate_media(color_scheme="light")
+    mode(page, "dark")
+    page.goto(root + "/my/")
+    expect(page.locator("body")).to_have_class(__import__("re").compile(r"ms-mode-dark"))
+    assert token(page, "--ms-paper") == "#161c1e"
+    assert token(page, "--ms-headbg") == "#202e34"
+    assert "nightlogo" in logo.evaluate("(el) => getComputedStyle(el).content")
+    page.goto(home)
+    page.wait_for_load_state("networkidle")
+    page.screenshot(path=out / "dark-home.png")
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect(logo).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    page.screenshot(path=out / "mobile-home.png")
+    search = page.locator(".ms-home-search")
+    search.get_by_role("searchbox").fill("Ecology")
+    search.get_by_role("button", name="Search").click()
+    assert "/course/search.php" in page.url
+    again = signed_in(browser, "learner")
+    assert token(again, "--ms-paper") == "#161c1e"
+    other = signed_in(browser, "tutor")
+    assert token(other, "--ms-paper") == "#f6f4ee"
+    guest = browser.new_page(color_scheme="light")
+    guest.goto(home)
+    expect(guest.locator(".ms-home")).to_be_visible()
+    expect(guest.locator(".ms-home").get_by_text("Staff archive")).to_have_count(0)
+    mode(guest, "dark")
+    assert token(guest, "--ms-paper") == "#161c1e"
+    fresh = browser.new_page(color_scheme="light")
+    fresh.goto(home)
+    assert token(fresh, "--ms-paper") == "#f6f4ee"
+    admin = signed_in(browser, "admin")
+    admin.goto(root + "/admin/settings.php?section=themesettingmarginstudy")
+    expect(admin.get_by_label("Enable custom site-home panels")).to_be_checked()
+    layout = admin.get_by_label("Category layout", exact=True)
+    layout.select_option("list")
+    admin.get_by_role("button", name="Save changes", exact=True).click()
+    admin.goto(home)
+    expect(admin.locator(".ms-categories ul.ms-list")).to_be_visible()
+    expect(admin.locator(".ms-home").get_by_text("Staff archive")).to_be_visible()
+    browser.close()

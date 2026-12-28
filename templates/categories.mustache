@@ -1,0 +1,7 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<nav class="ms-categories" data-panel="categories" aria-label="{{title}}">
+    <div class="ms-catalogue-head"><h2>{{title}}</h2><a href="{{catalogue}}">{{#str}}catalogue, theme_marginstudy{{/str}}</a></div>
+    <ul class="{{#list}}ms-list{{/list}}">{{#items}}
+        <li><a href="{{url}}"><span>{{{name}}}</span><span aria-hidden="true">→</span></a></li>
+    {{/items}}</ul>
+</nav>
