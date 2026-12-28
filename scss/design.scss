@@ -104,6 +104,20 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
     display: flex; align-items: center; justify-content: space-between; gap: .5rem; height: 100%; padding: .8rem 1rem;
     border: 1px solid var(--ms-rule); border-radius: .25rem; background: var(--ms-tint); color: var(--ms-link);
 }
+@each $status in success, info, warning, danger {
+    .alert-#{$status} {
+        background-color: var(--ms-#{$status});
+        color: var(--ms-on#{$status});
+        border-color: var(--ms-on#{$status});
+        a:not(.btn), .alert-heading { color: inherit; }
+        a:not(.btn) { text-decoration: underline; }
+    }
+}
+@media (min-width: 768px) {
+    .ms-home-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ms-home-columns .ms-home-hero { grid-column: 1 / -1; }
+    .ms-home-columns .ms-categories li a { min-width: 0; }
+}
 @media (max-width: 767px) {
     .navbar .navbar-brand:has(.logo) { display: flex !important; margin-inline-end: .25rem !important; }
     .navbar .logo { max-width: 3.6rem; height: auto; max-height: 1.6rem; }

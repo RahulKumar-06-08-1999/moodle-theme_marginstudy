@@ -100,10 +100,15 @@ with sync_playwright() as pw:
     expect(admin.get_by_label("Enable custom site-home panels")).to_be_checked()
     layout = admin.get_by_label("Category layout", exact=True)
     layout.select_option("list")
+    admin.get_by_label("Homepage layout", exact=True).select_option("columns")
     admin.locator('input[name="s_theme_marginstudy_lightheadbg"]').fill("#ffe8b2")
     admin.get_by_role("button", name="Save changes", exact=True).click()
     admin.goto(home)
     expect(admin.locator(".ms-categories ul.ms-list")).to_be_visible()
     assert token(admin, "--ms-headbg") == "#ffe8b2"
+    columns = admin.locator(".ms-home-columns")
+    assert len(columns.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == 2
+    admin.set_viewport_size({"width": 390, "height": 844})
+    assert len(columns.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == 1
     expect(admin.locator(".ms-home").get_by_text("Staff archive")).to_be_visible()
     browser.close()

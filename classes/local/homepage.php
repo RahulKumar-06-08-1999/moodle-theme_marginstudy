@@ -53,7 +53,8 @@ final class homepage {
                     break;
             }
         }
-        return \html_writer::div(implode('', $panels), 'ms-home');
+        $class = ($settings->homelayout ?? 'stack') === 'columns' ? 'ms-home ms-home-columns' : 'ms-home';
+        return \html_writer::div(implode('', $panels), $class);
     }
 
     /** Moodle's course category API supplies children visible to the current viewer. */

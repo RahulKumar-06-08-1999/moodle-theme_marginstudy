@@ -27,6 +27,11 @@ final class design {
                 'link' => $ink, 'ink' => $ink, 'onink' => '#ffffff', 'tint' => $tint,
                 'rule' => '#cbc9be', 'headbg' => '#fffefa', 'headtext' => '#242b29', 'footbg' => '#fffefa',
                 'foottext' => '#242b29', 'focus' => '#215a95'];
+        $base += $mode === 'dark'
+            ? ['success' => '#204033', 'onsuccess' => '#cdf4d9', 'info' => '#203b50', 'oninfo' => '#d3e9ff',
+                'warning' => '#483a21', 'onwarning' => '#ffebbd', 'danger' => '#492d31', 'ondanger' => '#ffdce2']
+            : ['success' => '#e2f1e6', 'onsuccess' => '#174c31', 'info' => '#e6eff9', 'oninfo' => '#234564',
+                'warning' => '#fff0cc', 'onwarning' => '#5c410b', 'danger' => '#fae7e8', 'ondanger' => '#762d35'];
         foreach ($base as $key => $default) {
             $value = $settings->{$mode . $key} ?? '';
             if (preg_match('/^#[0-9a-f]{6}$/iD', $value)) {

@@ -32,6 +32,8 @@ if ($ADMIN->fulltree) {
 
     $settings->add(new admin_setting_heading($prefix . 'homedesign', $label('homedesign'), $label('homedesign_help')));
     $add(new admin_setting_configcheckbox($prefix . 'homeenabled', $label('homeenabled'), '', 0));
+    $add(new admin_setting_configselect($prefix . 'homelayout', $label('homelayout'), '', 'stack',
+        ['stack' => $label('homestack'), 'columns' => $label('homecolumns')]));
     $options = [];
     foreach (['none', 'hero', 'categories', 'search', 'one', 'two'] as $panel) {
         $options[$panel] = $label('panel' . $panel);
