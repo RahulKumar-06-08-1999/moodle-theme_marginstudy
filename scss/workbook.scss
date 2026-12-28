@@ -1,0 +1,139 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+    --ms-paper: #f6f4ee;
+    --ms-sheet: #fffefa;
+    --ms-type: #242b29;
+    --ms-rule: #cbc9be;
+    --ms-marker: #f1c47e;
+}
+body {
+    color: var(--ms-type);
+    background-color: var(--ms-paper);
+}
+#page.drawers, #page-wrapper { background-color: var(--ms-paper); }
+#page.drawers .main-inner {
+    background: var(--ms-sheet);
+    border: 1px solid var(--ms-rule);
+    border-radius: .45rem;
+}
+.navbar.fixed-top {
+    border-bottom: 2px solid var(--ms-ink);
+    background-color: var(--ms-sheet);
+}
+.navbar .navbar-brand, #page-header h1, .ms-desk h2,
+.course-content .sectionname, .block .card-title {
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -.022em;
+}
+#page-header h1 { color: var(--ms-ink); }
+.ms-desk {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26%;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 0 0 1.5rem;
+    padding: 1.75rem 2rem;
+    color: #fff;
+    background: var(--ms-ink);
+    border-radius: .375rem;
+}
+.ms-desk-copy { position: relative; z-index: 1; }
+.ms-caption {
+    margin-bottom: .5rem;
+    font-weight: 650;
+    font-size: .8rem;
+    letter-spacing: .05em;
+}
+.ms-desk h2 {
+    margin: 0 0 .65rem;
+    font-size: 2.25rem;
+    line-height: 1.12;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+.ms-desk p { max-width: 52ch; }
+.ms-desk-links, .ms-tools, .ms-tools nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1rem; }
+.ms-desk-links a { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.ms-desk-links .ms-open {
+    display: inline-block;
+    padding: .55rem .9rem;
+    background: var(--ms-sheet);
+    color: var(--ms-ink);
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+.ms-open span { margin-inline-start: .45rem; }
+.ms-desk-links .ms-open:hover { text-decoration: underline; }
+.ms-desk-links a:focus-visible { outline: 3px solid #ffda91; outline-offset: 3px; }
+.ms-bookart { position: relative; width: 100%; max-width: 11rem; height: 8rem; margin-inline: auto; }
+.ms-bookart i, .ms-bookart b, .ms-bookart span {
+    display: block;
+    position: absolute;
+    width: 68%;
+    height: 78%;
+    border: 1px solid #273934;
+    border-radius: 2px 6px 6px 2px;
+    box-shadow: 3px 4px 0 rgba(0,0,0,.16);
+}
+.ms-bookart i { background: #b2c8b9; transform: rotate(-13deg); inset: 14% auto auto 5%; }
+.ms-bookart b { background: #f7cb8c; transform: rotate(9deg); inset: 12% auto auto 24%; }
+.ms-bookart span {
+    inset: 2% auto auto 13%;
+    transform: rotate(-3deg);
+    background: repeating-linear-gradient(0deg, transparent 0, transparent 13px, #c2cbbf 13px, #c2cbbf 14px), #faf6e9;
+    border-inline-start: 8px solid #c48766;
+}
+.ms-bookart span::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    inset-inline-end: 13%;
+    width: 14%;
+    height: 42%;
+    background: var(--ms-ink);
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+}
+.ms-tools {
+    padding: .65rem .9rem;
+    margin: 0 0 1rem;
+    background: var(--ms-tint);
+    border-inline-start: .25rem solid var(--ms-ink);
+    border-radius: .15rem;
+}
+.ms-tools a { color: var(--ms-ink); text-decoration: underline; text-underline-offset: .17em; }
+.ms-tools form { margin: 0; margin-inline-start: auto; }
+.ms-tools button {
+    color: var(--ms-ink);
+    background: var(--ms-sheet);
+    border: 1px solid var(--ms-ink);
+    padding: .35rem .7rem;
+    border-radius: .25rem;
+}
+.ms-tools :focus-visible { outline: 3px solid var(--ms-ink); outline-offset: 2px; }
+body:has(.ms-reading) #region-main > [role="main"] { max-width: 72ch; margin-inline: auto; }
+.block.card { border: 1px solid var(--ms-rule); border-top: .22rem solid var(--ms-ink); border-radius: .3rem; }
+.course-content .sectionname { color: var(--ms-ink); }
+.pagelayout-login #page {
+    background-color: var(--ms-paper);
+    background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(46,70,52,.09) 31px, rgba(46,70,52,.09) 32px);
+}
+.pagelayout-login .login-container {
+    background: var(--ms-sheet);
+    border-top: .35rem solid var(--ms-ink);
+    border-radius: .4rem;
+}
+@media (max-width: 680px) {
+    .ms-desk { padding: 1.15rem; gap: .5rem; grid-template-columns: minmax(0,1fr); }
+    .ms-bookart { display: none; }
+    .ms-desk h2 { font-size: 1.75rem; }
+    .ms-tools form { margin-inline-start: 0; }
+}
+@media print {
+    .ms-desk, .ms-tools { display: none; }
+}

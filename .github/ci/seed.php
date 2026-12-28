@@ -1,0 +1,42 @@
+<?php
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+/**
+ * Create fictional course and role fixtures on the disposable acceptance site.
+ *
+ * @package    theme_marginstudy
+ * @copyright  2026 Rahul Kumar
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+if (PHP_SAPI !== 'cli' || getenv('GITHUB_ACTIONS') !== 'true' || !getenv('STUDY_WEB') || !getenv('STUDY_PASS')) {
+    exit(1);
+}
+define('CLI_SCRIPT', true);
+require getenv('STUDY_WEB') . '/config.php';
+if ($CFG->wwwroot !== 'http://127.0.0.1:8000' || $CFG->dataroot !== getenv('RUNNER_TEMP') . '/studydata') {
+    exit(1);
+}
+require_once($CFG->dirroot . '/user/lib.php');
+require_once($CFG->dirroot . '/course/lib.php');
+require_once($CFG->dirroot . '/course/modlib.php');
+\core\session\manager::set_user(get_admin());
+$course = create_course((object) [
+    'category' => $DB->get_field('course_categories', 'id', [], IGNORE_MULTIPLE),
+    'fullname' => 'Field Notes in Ecology', 'shortname' => 'ECO101', 'format' => 'topics',
+    'summary' => 'Practice observing and recording how a habitat changes over time.', 'summaryformat' => FORMAT_PLAIN,
+]);
+$instances = enrol_get_instances($course->id, true);
+$manual = array_values(array_filter($instances, static fn($enrol) => $enrol->enrol === 'manual'))[0];
+foreach ([['learner', 'Robin', 'Lane', 'student'], ['tutor', 'Alex', 'Park', 'editingteacher']] as [$name, $first, $last, $role]) {
+    $id = user_create_user((object) ['username' => $name, 'firstname' => $first, 'lastname' => $last,
+        'email' => $name . '@example.invalid', 'confirmed' => 1, 'auth' => 'manual', 'mnethostid' => $CFG->mnet_localhost_id,
+        'password' => getenv('STUDY_PASS')]);
+    enrol_get_plugin('manual')->enrol_user($manual, $id, $DB->get_field('role', 'id', ['shortname' => $role], MUST_EXIST));
+}
+$page = add_moduleinfo((object) ['modulename' => 'page', 'module' => $DB->get_field('modules', 'id', ['name' => 'page']),
+    'name' => 'Recording your first observation', 'section' => 0, 'visible' => 1, 'intro' => '', 'introformat' => FORMAT_HTML,
+    'page' => ['text' => '<p>Choose a small patch of ground. Record the light, moisture and plants you can observe. Return later and compare your notes.</p>',
+        'format' => FORMAT_HTML, 'itemid' => 0], 'display' => 0], $course);
+file_put_contents(getenv('RUNNER_TEMP') . '/study-fixture.json',
+    json_encode(['course' => $course->id, 'activity' => $page->coursemodule]));

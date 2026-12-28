@@ -1,0 +1,17 @@
+<?php
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+/**
+ * Moodle upgrade entry point.
+ *
+ * @package    theme_marginstudy
+ * @copyright  2026 Rahul Kumar
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+/** The initial version has no database schema. */
+function xmldb_theme_marginstudy_upgrade($oldversion): bool {
+    return true;
+}

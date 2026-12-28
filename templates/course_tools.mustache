@@ -1,0 +1,12 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<div class="ms-tools {{#reading}}ms-reading{{/reading}}">
+    {{#haslinks}}<nav aria-label="{{#str}}coursetools, theme_marginstudy{{/str}}">
+        {{#links}}<a href="{{url}}">{{label}}</a>{{/links}}
+    </nav>{{/haslinks}}
+    {{#canswitch}}<form action="{{action}}" method="post">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="courseid" value="{{courseid}}">
+        <input type="hidden" name="width" value="{{nextwidth}}">
+        <button type="submit">{{switchlabel}}</button>
+    </form>{{/canswitch}}
+</div>

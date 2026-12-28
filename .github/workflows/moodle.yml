@@ -1,0 +1,61 @@
+name: Theme acceptance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [MOODLE_405_STABLE, MOODLE_502_STABLE]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: moodle
+          POSTGRES_PASSWORD: localci
+          POSTGRES_DB: moodle
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U moodle" --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: plugin, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: moodle/moodle, ref: "${{ matrix.branch }}", path: moodle, persist-credentials: false}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pgsql, dom, gd, intl, mbstring, soap, sodium, zip, exif, bcmath
+          ini-values: max_input_vars=5000, memory_limit=768M
+          coverage: none
+      - name: Install archive and enable theme
+        run: |
+          set -eu
+          web="$PWD/moodle"
+          if [ -d "$web/public/theme" ]; then web="$web/public"; fi
+          echo "STUDY_WEB=$web" >> "$GITHUB_ENV"
+          pass="Aa1!$(openssl rand -hex 16)"
+          echo "::add-mask::$pass"
+          echo "STUDY_PASS=$pass" >> "$GITHUB_ENV"
+          git -C plugin archive --format=zip --prefix=marginstudy/ HEAD -o "$RUNNER_TEMP/marginstudy.zip"
+          unzip -q "$RUNNER_TEMP/marginstudy.zip" -d "$web/theme"
+          cd moodle
+          composer install --no-dev --prefer-dist --no-interaction
+          php admin/cli/install.php --non-interactive --agree-license --wwwroot=http://127.0.0.1:8000 --dataroot="$RUNNER_TEMP/studydata" --dbtype=pgsql --dbhost=127.0.0.1 --dbname=moodle --dbuser=moodle --dbpass=localci --fullname="Northbank Learning" --shortname="Northbank" --adminuser=admin --adminpass="$pass" --adminemail=admin@example.invalid
+          php admin/cli/cfg.php --name=theme --set=marginstudy
+          php admin/cli/build_theme_css.php --themes=marginstudy
+      - name: Test learner and teacher journeys and capture real screens
+        run: |
+          set -eu
+          php plugin/.github/ci/seed.php
+          pip install --quiet playwright
+          php -S 127.0.0.1:8000 -t "$STUDY_WEB" > "$RUNNER_TEMP/web.log" 2>&1 &
+          python plugin/.github/ci/journey.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-${{ matrix.branch }}
+          path: screens/
+          if-no-files-found: ignore

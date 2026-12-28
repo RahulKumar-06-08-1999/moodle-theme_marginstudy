@@ -1,0 +1,14 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<section class="ms-desk" aria-label="{{#str}}studydesk, theme_marginstudy{{/str}}">
+    <div class="ms-desk-copy">
+        <p class="ms-caption">{{#hascourse}}{{#str}}recentcourse, theme_marginstudy{{/str}}{{/hascourse}}{{^hascourse}}{{#str}}studydesk, theme_marginstudy{{/str}}{{/hascourse}}</p>
+        <h2>{{#hascourse}}{{{coursename}}}{{/hascourse}}{{^hascourse}}{{#str}}firstvisit, theme_marginstudy{{/str}}{{/hascourse}}</h2>
+        {{^hascourse}}<p>{{#str}}firstvisithelp, theme_marginstudy{{/str}}</p>{{/hascourse}}
+        <div class="ms-desk-links">
+            <a class="ms-open" href="{{courseurl}}">{{#hascourse}}{{#str}}continuecourse, theme_marginstudy{{/str}}{{/hascourse}}{{^hascourse}}{{#str}}findcourse, theme_marginstudy{{/str}}{{/hascourse}} <span aria-hidden="true">↗</span></a>
+            {{#hascourse}}<a href="{{coursesurl}}">{{#str}}mycourses, theme_marginstudy{{/str}}</a>{{/hascourse}}
+            <a href="{{calendarurl}}">{{#str}}calendar, theme_marginstudy{{/str}}</a>
+        </div>
+    </div>
+    <div class="ms-bookart" aria-hidden="true"><i></i><b></b><span></span></div>
+</section>
