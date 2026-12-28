@@ -113,7 +113,8 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
 }
 /* Boost 4.5 still uses fixed Bootstrap colours for utility classes and native controls. */
 @mixin marginstudy-night-widgets {
-    .bg-white, .bg-light { background-color: var(--ms-sheet) !important; }
+    .bg-white:not(.navbar), .bg-light:not(.navbar) { background-color: var(--ms-sheet) !important; }
+    .navbar.fixed-top { background-color: var(--ms-headbg) !important; }
     .text-dark, .text-body, .text-muted { color: var(--ms-type) !important; }
     .secondary-navigation, .secondary-navigation .moremenu,
     .message-app, .popover-header, .modal-header, .modal-footer,

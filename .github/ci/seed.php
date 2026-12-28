@@ -23,6 +23,9 @@ require_once($CFG->dirroot . '/course/modlib.php');
 \core\session\manager::set_user(get_admin());
 set_config('enablecompletion', 1);
 set_config('defaulthomepage', HOMEPAGE_SITE);
+if ($CFG->branch >= 502) {
+    set_config('enablemyhome', 1);
+}
 $field = \core_course_category::create(['name' => 'Field sciences']);
 $lab = \core_course_category::create(['name' => 'Ecology lab', 'parent' => $field->id]);
 \core_course_category::create(['name' => 'Hidden lab', 'parent' => $field->id, 'visible' => 0]);

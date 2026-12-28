@@ -6,7 +6,7 @@ Margin Study is a free Boost child theme for course-based learning. The dashboar
 
 ## Appearance and site home development preview
 
-The `feature/appearance-and-home` branch contains the `0.0.2-dev` candidate. Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. The custom home is opt-in. Category links follow Moodle visibility and can use a grid or a list.
+The `feature/appearance-and-home` branch contains the `0.0.2-dev` candidate. Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
 
 The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/feature/appearance-and-home/docs/design-review.md).
 

@@ -14,7 +14,7 @@ This candidate builds on the public Margin Study beta. The existing Moodle Marke
 ## Review on a disposable site
 
 1. In **Site administration → Appearance → Themes → Margin Study**, choose a default mode. Add a day logo, an alternate dark logo and a banner image. An empty theme logo falls back to the Moodle compact logo or site name.
-2. Enable **Custom site-home panels**. Assign positions to the welcome banner, category directory, course search, or either rich-text section. Set a position to **Hidden** to remove it. A repeated panel is shown once. Native site-home content is configured separately in Moodle's Site home settings.
+2. On Moodle 5.2, search Site administration for **Enable Home** and enable the native Home page. The theme respects this site setting. Enable **Custom site-home panels** in Margin Study. Assign positions to the welcome banner, category directory, course search, or either rich-text section. Set a position to **Hidden** to remove it. A repeated panel is shown once. Native site-home content is configured separately in Moodle's Site home settings.
 3. Change a light and a dark colour override, then inspect the header, buttons, forms, cards and footer. Clear an override to restore its preset. The administrator chooses the final text and background contrast.
 4. Optionally choose featured categories at any depth, or leave the selection empty for top-level categories. Visit the home page as a guest and as an enrolled learner. Check the visible categories, nested categories, search, and the top bar on a phone.
 5. Use **Appearance** in the navigation bar to switch modes. Reload, then sign in from another browser and check the account preference. Guests use a session preference.
