@@ -40,6 +40,15 @@ a:not(.btn):not(.badge), .courseindex .courseindex-item .courseindex-link { colo
 }
 .navbar.fixed-top .moremenu .nav-link:hover, .navbar.fixed-top .moremenu .nav-link:focus,
 .dropdown-item:focus, .dropdown-item:hover { background: var(--ms-tint); color: var(--ms-type); }
+.navbar.fixed-top .navbar-toggler-icon {
+    width: 1.35rem; height: 1rem;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+    border-block: 2px solid currentColor;
+}
+.drawer-toggler .btn, #page-footer .btn-footer-popover {
+    background-color: var(--ms-sheet) !important; border: 1px solid var(--ms-rule); color: var(--ms-link);
+}
+.drawer-toggler .btn .icon, #page-footer .btn-footer-popover .icon { color: inherit; }
 .navbar .logo { content: var(--ms-night-logo, normal); max-width: 10rem; max-height: 2.3rem; object-fit: contain; }
 #page-footer, #page-footer .footer-content-popover, #page-footer .footer-section {
     background-color: var(--ms-footbg);

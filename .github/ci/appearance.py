@@ -76,6 +76,8 @@ with sync_playwright() as pw:
     page.screenshot(path=out / "dark-home.png")
     page.set_viewport_size({"width": 390, "height": 844})
     expect(logo).to_be_visible()
+    menu = page.locator(".navbar-toggler-icon:visible")
+    assert menu.evaluate("el => getComputedStyle(el).borderTopStyle") == "solid"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     page.screenshot(path=out / "mobile-home.png")
     search = page.locator(".ms-home-search")
