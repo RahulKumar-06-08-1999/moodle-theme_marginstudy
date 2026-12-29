@@ -19,13 +19,13 @@ if ($CFG->wwwroot !== 'http://127.0.0.1:8000' || $CFG->dataroot !== getenv('RUNN
 }
 $admin = get_admin();
 if (($argv[1] ?? '') === 'before') {
-    if ((int) get_config('theme_marginstudy', 'version') !== 2026122800) {
+    if ((int) get_config('theme_marginstudy', 'version') !== 2026122802) {
         throw new RuntimeException('Expected the submitted beta before upgrade.');
     }
     set_config('palette', 'indigo', 'theme_marginstudy');
     set_user_preference('theme_marginstudy_width', 'reading', $admin);
 } else {
-    if ((int) get_config('theme_marginstudy', 'version') !== 2026122802 ||
+    if ((int) get_config('theme_marginstudy', 'version') !== 2026122900 ||
             get_config('theme_marginstudy', 'palette') !== 'indigo' ||
             get_user_preferences('theme_marginstudy_width', '', $admin) !== 'reading' ||
             get_config('theme_marginstudy', 'homeenabled')) {

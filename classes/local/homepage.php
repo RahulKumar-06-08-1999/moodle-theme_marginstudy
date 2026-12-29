@@ -13,10 +13,15 @@ namespace theme_marginstudy\local;
 
 /** Build each enabled section in the order selected by the site administrator. */
 final class homepage {
-    /** Assemble up to five independent panels above standard Moodle site-home content. */
+    /** Assemble up to ten independent panels above standard Moodle site-home content. */
     public static function render($output, \theme_config $theme): string {
         $settings = $theme->settings;
-        $defaults = ['hero', 'search', 'categories', 'none', 'none'];
+        $audience = $settings->homeaudience ?? 'all';
+        $member = isloggedin() && !isguestuser();
+        if (($audience === 'guest' && $member) || ($audience === 'member' && !$member)) {
+            return '';
+        }
+        $defaults = array_pad(['hero', 'search', 'categories'], 10, 'none');
         $seen = [];
         $panels = [];
         foreach ($defaults as $index => $default) {
@@ -26,6 +31,13 @@ final class homepage {
             }
             $seen[$panel] = true;
             switch ($panel) {
+                case 'slides':
+                case 'cards':
+                case 'faq':
+                case 'numbers':
+                case 'courses':
+                    $panels[] = publishing::panel($output, $theme, $panel);
+                    break;
                 case 'hero':
                     $panels[] = $output->render_from_template('theme_marginstudy/home_hero', [
                         'title' => ($settings->hometitle ?? '') ?: get_site()->fullname,

@@ -59,7 +59,7 @@ jobs:
           echo "STUDY_PASS=$pass" >> "$GITHUB_ENV"
           git -C plugin archive --format=zip --prefix=marginstudy/ HEAD -o "$RUNNER_TEMP/marginstudy.zip"
           if [ "${{ matrix.install }}" = upgrade ]; then
-            git -C plugin archive --format=zip --prefix=marginstudy/ 26132b75974b3ff83937d6b0ba776ff4d533885f -o "$RUNNER_TEMP/previous.zip"
+            git -C plugin archive --format=zip --prefix=marginstudy/ aa016e09eb137291731de4f1b53a9e36aa0f3ffb -o "$RUNNER_TEMP/previous.zip"
             unzip -q "$RUNNER_TEMP/previous.zip" -d "$web/theme"
           else
             unzip -q "$RUNNER_TEMP/marginstudy.zip" -d "$web/theme"

@@ -44,6 +44,14 @@ require_once(__DIR__ . '/brand.php');
 study_fixture_image('headerlogo', false);
 study_fixture_image('nightlogo', false, true);
 study_fixture_image('homeimage', true);
+study_fixture_image('tabicon', false);
+study_fixture_image('loginimage', true);
+study_fixture_image('slide1image', true);
+foreach (['slide1title' => 'Autumn intake', 'slide2title' => 'Winter intake', 'card1title' => 'Welcome desk',
+        'faqrows' => "Where do I start? | Open the course directory.\nHow do I enrol? | Contact the course team.",
+        'footerlinks' => 'Community | https://example.org/community', 'publictotals' => 1, 'contactphotos' => 1] as $key => $value) {
+    set_config($key, $value, 'theme_marginstudy');
+}
 theme_reset_all_caches();
 $course = create_course((object) [
     'category' => $lab->id,

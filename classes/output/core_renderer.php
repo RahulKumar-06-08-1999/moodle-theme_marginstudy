@@ -19,21 +19,31 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $additionalclasses = explode(' ', $additionalclasses);
         }
         $additionalclasses[] = 'ms-mode-' . \theme_marginstudy\local\design::mode($this->page->theme->settings);
+        $position = $this->page->theme->settings->loginposition ?? 'middle';
+        if ($this->page->pagelayout === 'login' && in_array($position, ['start', 'end'], true)) {
+            $additionalclasses[] = 'tf-login-' . $position;
+        }
+        $font = $this->page->theme->settings->fontstyle ?? 'workbook';
+        if (in_array($font, ['sans', 'serif'], true)) {
+            $additionalclasses[] = 'tf-font-' . $font;
+        }
         return parent::body_attributes($additionalclasses);
+    }
+
+    /** Use the selected icon where available, with the core site icon as fallback. */
+    public function favicon() {
+        return theme_marginstudy_file_url($this->page->theme, 'tabicon') ?: parent::favicon();
+    }
+
+    /** Include the optional contact section alongside Moodle's standard footer. */
+    public function standard_footer_html() {
+        return \theme_marginstudy\local\publishing::footer($this, $this->page->theme->settings)
+            . parent::standard_footer_html();
     }
 
     /** Prefer this theme's uploaded logo, falling back to Moodle site branding. */
     public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
-        global $CFG;
-        $url = $this->page->theme->setting_file_url('headerlogo', 'headerlogo');
-        if (!$url) {
-            return parent::get_compact_logo_url($maxwidth, $maxheight);
-        }
-        // Theme file URLs are protocol-relative; moodle_url treats a leading slash as a site path.
-        if (str_starts_with($url, '//')) {
-            $url = parse_url($CFG->wwwroot, PHP_URL_SCHEME) . ':' . $url;
-        }
-        return new \moodle_url($url);
+        return theme_marginstudy_file_url($this->page->theme, 'headerlogo') ?: parent::get_compact_logo_url($maxwidth, $maxheight);
     }
 
     /** Display an accessible appearance picker alongside Moodle's existing controls. */
@@ -94,6 +104,24 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $context = \context_course::instance($courseid);
         $reading = get_user_preferences('theme_marginstudy_width', 'full') === 'reading';
         $links = [];
+        if ($isactivity && !empty($page->theme->settings->activitylinks) && $page->cm) {
+            $info = get_fast_modinfo($courseid);
+            foreach (['discuss' => ['forum'], 'help' => ['forum', 'feedback']] as $kind => $modules) {
+                $destinations = [];
+                foreach ($modules as $module) {
+                    foreach ($info->get_instances_of($module) as $cm) {
+                        if ($cm->uservisible && $cm->id != $page->cm->id && $cm->url) {
+                            $destinations[$cm->idnumber] = $cm;
+                        }
+                    }
+                }
+                $key = 'tf-' . $kind;
+                $destination = $destinations[$key . '-' . $page->cm->id] ?? $destinations[$key] ?? null;
+                if ($destination) {
+                    $links[] = ['label' => get_string('activity' . $kind, 'theme_marginstudy'), 'url' => $destination->url->out(false)];
+                }
+            }
+        }
         if ($isactivity) {
             $links[] = $this->tool_link('coursehome', 'theme_marginstudy', '/course/view.php', $courseid);
         }

@@ -1,21 +1,34 @@
-# Margin Study for Moodle
+# Taalfolio for Moodle
 
-Margin Study is a free Boost child theme for course-based learning. The dashboard opens the most recently visited accessible course, or offers the course list on a first visit. Calendar and course navigation remain available through Moodle. The theme uses serif headings, paper-coloured surfaces and an original CSS notebook illustration.
+Taalfolio is a free Moodle theme for schools and training teams. An administrator can give visitors a branded course directory and answers about enrolment. After sign-in, a learner can reopen the last course they visited, check their calendar and switch a long activity to reading width. Teachers keep the familiar course editing controls.
 
-![Margin Study dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
+For example, a training centre can put its next intake, course categories and a contact link on the public homepage. A returning learner sees their own dashboard and resumes a course. The theme changes how Moodle presents existing content. Course creation, enrolment and grading use Moodle’s normal workflows.
+
+![Taalfolio dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
 ## Appearance and site home
 
-Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange five site-home positions using the banner, course search, visible categories and two editable content areas. Sections can be stacked or paired on wide screens and collapse to one column on mobile. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
+Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange ten site-home positions using the banner, course search, visible categories and two editable content areas. Sections can be stacked or paired on wide screens and collapse to one column on mobile. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
 
 The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/main/docs/design-review.md).
+
+## Set up your first learning site
+
+1. In **Appearance → Themes → Taalfolio**, upload your logos. Optionally set a browser tab icon, sign-in image and typeface. Choose who sees the custom homepage.
+2. Enable the homepage panels, then assign positions. A school can put intake announcements first, course search second and admissions questions third. A workplace can put course categories first and link to its help desk in the footer. Empty panels stay hidden.
+3. Add up to three announcements with images and links, four highlights, FAQ rows, a course directory or optional site totals. Visitors can move between announcements with links or the keyboard. Uploaded decorative images are optional.
+4. Put your email, telephone and labelled website, social or chat links in the footer. For a course discussion or problem report, turn on activity links and set the ID numbers described in the setting on a Moodle Forum or Feedback activity. Moodle manages access, responses and notifications. A forum may be visible to classmates, so use an appropriately configured Feedback activity for private submissions.
+5. Site administrators can open **Site administration → Reports → Learning activity report** for course enrolments, registrations and completions over a chosen number of months. Public totals are opt-in.
+6. Advanced administrators can select a Boost preset, upload a trusted SCSS preset, add SCSS before or after the theme, and upload CSS for native H5P content. Use Moodle’s own site analytics integration or consent-managed Additional HTML if your organisation chooses to collect external analytics.
+
+The display name is **Taalfolio**. Its established Moodle component ID is `theme_marginstudy`. Keep the `marginstudy` installation directory when upgrading an existing beta. The same plugin retains its settings and learner preferences.
 
 ## Install and enable
 
 1. Download the installable **marginstudy-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases).
 2. In **Site administration → Plugins → Install plugins**, upload the ZIP and complete notifications. For a manual install place the `marginstudy` directory under the Moodle web root's `theme` directory.
-3. Open **Site administration → Appearance → Themes**, select **Margin Study** and confirm. Select the previously used theme to switch back.
-4. In the Margin Study settings, choose a preset or customise the 22 light and 22 dark colours. Configure the logos, category layout and optional site-home panels.
+3. Open **Site administration → Appearance → Themes**, select **Taalfolio** and confirm. Select the previously used theme to switch back.
+4. In the Taalfolio settings, choose a preset or customise the 22 light and 22 dark colours. Configure the logos, category layout and optional site-home panels.
 
 ## Try the theme
 
@@ -26,10 +39,14 @@ The navigation bar includes an **Appearance** menu for light, dark, device or si
 
 ## Scope and privacy
 
-Margin Study targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. Moodle stores the chosen reading width and account appearance mode as user preferences and includes them in privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
+Taalfolio targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. Moodle stores the chosen reading width and account appearance mode as user preferences and includes them in privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
 
 ## Support
 
 Use the [issue tracker](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues) and include the Moodle version, browser, course format and steps. The [acceptance workflow](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/actions/workflows/moodle.yml) installs a packaged copy on disposable Moodle sites and tests browser journeys with fictional users.
 
-Maintained by Rahul Kumar. GNU General Public License version 3 or later. See [COPYING](COPYING).
+## Maintainer and reuse
+
+Rahul Kumar maintains this project. The source and bundled theme assets are available under the GNU General Public License, version 3 or later. You may use, study, modify and redistribute them under that licence. Keep applicable copyright and licence notices, identify modifications and supply corresponding source when the licence requires it. See [COPYING](COPYING).
+
+Please identify the maintainer of a modified distribution and link back to the upstream project so users know where to get support. The project name identifies the upstream release. A fork should clearly describe its relationship to upstream. Images and learning packages uploaded by a site administrator or author retain their own applicable rights.

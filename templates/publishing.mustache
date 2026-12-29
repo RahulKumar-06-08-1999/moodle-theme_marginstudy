@@ -1,0 +1,19 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<section class="ms-content tf-panel" data-panel="{{panel}}" aria-labelledby="tf-{{panel}}">
+    <h2 id="tf-{{panel}}">{{title}}</h2>
+    {{#slides}}
+    <div class="tf-reel" aria-labelledby="tf-{{panel}}" tabindex="0">
+        {{#items}}<figure id="tf-slide-{{index}}" tabindex="-1">
+            {{#image}}<img src="{{.}}" alt="" loading="lazy">{{/image}}
+            <figcaption><h3>{{#url}}<a href="{{.}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{text}}</p></figcaption>
+        </figure>{{/items}}
+    </div>
+    {{#multiple}}<nav class="tf-reel-nav" aria-label="{{#str}}slidepicker,theme_marginstudy{{/str}}">{{#items}}<a href="#tf-slide-{{index}}">{{title}}</a>{{/items}}</nav>{{/multiple}}
+    {{/slides}}
+    {{#cards}}<ul class="tf-cards">{{#items}}<li>{{#image}}<img src="{{.}}" alt="" loading="lazy">{{/image}}
+        <h3>{{#url}}<a href="{{.}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{text}}</p></li>{{/items}}</ul>{{/cards}}
+    {{#faq}}{{#items}}<details><summary>{{label}}</summary><p>{{value}}</p></details>{{/items}}{{/faq}}
+    {{#numbers}}<dl class="tf-numbers">{{#items}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/items}}</dl>{{/numbers}}
+    {{#courses}}<ul class="tf-cards">{{#items}}<li><a href="{{url}}">{{{title}}}</a>
+        {{#contacts}}<span class="tf-byline">{{{photo}}} {{name}}</span>{{/contacts}}</li>{{/items}}</ul>{{/courses}}
+</section>

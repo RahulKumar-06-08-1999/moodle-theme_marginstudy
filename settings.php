@@ -13,6 +13,8 @@ defined('MOODLE_INTERNAL') || die();
 
 // Core initially hides each theme settings page until its theme opts into the administration tree.
 $settings->hidden = false;
+$ADMIN->add('reports', new admin_externalpage('theme_marginstudy_insights', get_string('insights', 'theme_marginstudy'),
+    new moodle_url('/theme/marginstudy/insights.php'), 'moodle/site:config'));
 if ($ADMIN->fulltree) {
     $component = 'theme_marginstudy';
     $prefix = $component . '/';
@@ -37,10 +39,10 @@ if ($ADMIN->fulltree) {
     $add(new admin_setting_configselect($prefix . 'homelayout', $label('homelayout'), '', 'stack',
         ['stack' => $label('homestack'), 'columns' => $label('homecolumns')]));
     $options = [];
-    foreach (['none', 'hero', 'categories', 'search', 'one', 'two'] as $panel) {
+    foreach (['none', 'hero', 'categories', 'search', 'one', 'two', 'slides', 'cards', 'faq', 'numbers', 'courses'] as $panel) {
         $options[$panel] = $label('panel' . $panel);
     }
-    foreach (['hero', 'search', 'categories', 'none', 'none'] as $index => $default) {
+    foreach (array_pad(['hero', 'search', 'categories'], 10, 'none') as $index => $default) {
         $slot = $index + 1;
         $add(new admin_setting_configselect($prefix . 'slot' . $slot, get_string('homeslot', $component, $slot),
             '', $default, $options));
@@ -63,6 +65,8 @@ if ($ADMIN->fulltree) {
         ['grid' => $label('grid'), 'list' => $label('list')]));
     $add(new admin_setting_configselect($prefix . 'categorylimit', $label('categorylimit'), '', '6',
         [3 => '3', 6 => '6', 12 => '12', 24 => '24']));
+
+    require(__DIR__ . '/settings/publishing.php');
 
     foreach (['light', 'dark'] as $mode) {
         $settings->add(new admin_setting_heading($prefix . $mode . 'settings', $label($mode . 'settings'), $label('colours_help')));

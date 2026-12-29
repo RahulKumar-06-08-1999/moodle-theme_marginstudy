@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /**
- * Release information for Margin Study.
+ * Release information for Taalfolio.
  *
  * @package    theme_marginstudy
  * @copyright  2026 Rahul Kumar
@@ -12,7 +12,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_marginstudy';
-$plugin->version = 2026122802;
+$plugin->version = 2026122900;
 $plugin->release = '0.0.1-beta';
 $plugin->requires = 2024100700;
 $plugin->maturity = MATURITY_BETA;

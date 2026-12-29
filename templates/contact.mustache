@@ -1,0 +1,7 @@
+{{! SPDX-License-Identifier: GPL-3.0-or-later }}
+<nav class="tf-contact" aria-label="{{#str}}contactsection,theme_marginstudy{{/str}}">
+    <strong>{{#str}}contactsection,theme_marginstudy{{/str}}</strong>
+    {{#email}}<a href="mailto:{{.}}">{{.}}</a>{{/email}}
+    {{#phone}}<span>{{.}}</span>{{/phone}}
+    {{#links}}<a href="{{url}}">{{title}}</a>{{/links}}
+</nav>
