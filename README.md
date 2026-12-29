@@ -6,6 +6,15 @@ Created and maintained by **[Rahul Kumar](https://github.com/RahulKumar-06-08-19
 
 [Download the beta](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/tag/v0.0.1-beta) · [Set up a learning site](#set-up-your-first-learning-site) · [Dark homepage preview](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/download/v0.0.1-beta/taalfolio-dark-home.png) · [Test results](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/actions/workflows/moodle.yml) · [Feedback](#feedback-and-contributions)
 
+## Beta status
+
+| As of 29 December 2026 | Current status |
+| --- | --- |
+| Moodle Marketplace | Submitted for review. Approval is pending. |
+| External use | The maintainer has received no confirmed reports of production use by other sites. |
+
+If you try the theme on a test site, [tell Rahul Kumar](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new/choose) which Moodle version, homepage layout and appearance mode you used.
+
 ![Taalfolio dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
 ## Appearance and site home
