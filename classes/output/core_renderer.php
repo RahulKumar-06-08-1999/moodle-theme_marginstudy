@@ -35,6 +35,16 @@ class core_renderer extends \theme_boost\output\core_renderer {
         return theme_marginstudy_file_url($this->page->theme, 'tabicon') ?: parent::favicon();
     }
 
+    /** Show the institution's optional support shortcut on normal site pages. */
+    public function standard_after_main_region_html() {
+        $html = parent::standard_after_main_region_html();
+        $link = \theme_marginstudy\local\publishing::weburl($this->page->theme->settings->supporturl ?? '');
+        if ($link && !in_array($this->page->pagelayout, ['embedded', 'popup', 'maintenance', 'print'], true)) {
+            $html .= \html_writer::link($link, get_string('supportlink', 'theme_marginstudy'), ['class' => 'tf-support']);
+        }
+        return $html;
+    }
+
     /** Include the optional contact section alongside Moodle's standard footer. */
     public function standard_footer_html() {
         return \theme_marginstudy\local\publishing::footer($this, $this->page->theme->settings)
@@ -99,6 +109,21 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $isactivity = $page->pagelayout === 'incourse' && preg_match('/^mod-[a-z0-9_]+-view$/D', $page->pagetype);
         if ((!$iscourse && !$isactivity) || $page->course->id == SITEID) {
             return $header;
+        }
+        if (!empty($page->theme->settings->coursepath)) {
+            $category = \core_course_category::get($page->course->category, IGNORE_MISSING);
+            $parts = [];
+            if ($category && $category->id) {
+                $parts[] = \html_writer::link(new \moodle_url('/course/index.php', ['categoryid' => $category->id]),
+                    $category->get_formatted_name());
+            }
+            $name = format_string($page->course->fullname, true, ['context' => \context_course::instance($page->course->id)]);
+            $parts[] = $isactivity ? \html_writer::link(new \moodle_url('/course/view.php', ['id' => $page->course->id]), $name) : $name;
+            if ($isactivity && $page->cm) {
+                $parts[] = $page->cm->get_formatted_name();
+            }
+            $header .= \html_writer::tag('nav', \html_writer::alist($parts, null, 'ol'), [
+                'class' => 'tf-path', 'aria-label' => get_string('coursepath', 'theme_marginstudy')]);
         }
         $courseid = $page->course->id;
         $context = \context_course::instance($courseid);

@@ -178,4 +178,7 @@ $string['activitylinks'] = 'Show linked course discussions and help activities';
 $string['activitylinkshelp'] = 'Give a forum the ID number tf-discuss or give a forum or Feedback activity the ID number tf-help. Use tf-discuss-123 or tf-help-123 for a link specific to course module 123. Only accessible destinations appear.';
 $string['activitydiscuss'] = 'Discuss this activity';
 $string['activityhelp'] = 'Report a problem';
+$string['coursepath'] = 'Show the category and course breadcrumb on learning pages';
+$string['supporturl'] = 'Floating support link (website or chat)';
+$string['supportlink'] = 'Get help';
 $string['privacy:metadata:mode'] = 'The colour mode selected for this account.';

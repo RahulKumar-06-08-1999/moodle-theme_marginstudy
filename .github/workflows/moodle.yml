@@ -79,6 +79,7 @@ jobs:
         run: |
           set -eu
           php plugin/.github/ci/seed.php
+          php plugin/.github/ci/styles.php
           pip install --quiet playwright
           php -S 127.0.0.1:8000 -t "$STUDY_WEB" > "$RUNNER_TEMP/web.log" 2>&1 &
           python plugin/.github/ci/journey.py

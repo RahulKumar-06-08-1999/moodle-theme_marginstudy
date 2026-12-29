@@ -14,7 +14,7 @@ namespace theme_marginstudy\local;
 /** Assemble optional homepage sections using the active visitor's Moodle context. */
 final class publishing {
     /** Allow only ordinary web destinations selected by the administrator. */
-    private static function weburl(string $url): string {
+    public static function weburl(string $url): string {
         $url = trim($url);
         return preg_match('~^https?://~i', $url) && filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
     }
@@ -75,7 +75,15 @@ final class publishing {
                                 ['courseid' => $course->id, 'link' => false, 'size' => 32, 'alttext' => false])];
                         }
                     }
-                    $items[] = ['title' => format_string($course->fullname, true, [
+                    $cover = '';
+                    foreach ($course->get_course_overviewfiles() as $file) {
+                        if ($file->is_valid_image()) {
+                            $cover = \moodle_url::make_pluginfile_url($file->get_contextid(), $file->get_component(),
+                                $file->get_filearea(), null, $file->get_filepath(), $file->get_filename())->out(false);
+                            break;
+                        }
+                    }
+                    $items[] = ['cover' => $cover, 'title' => format_string($course->fullname, true, [
                         'context' => \context_course::instance($course->id)]), 'contacts' => $contacts,
                         'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false)];
                 }

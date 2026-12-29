@@ -42,9 +42,11 @@ $add(new admin_setting_configtextarea($prefix . 'faqrows', $label('faqrows'), $l
 $add(new admin_setting_configcheckbox($prefix . 'publictotals', $label('publictotals'), $label('publictotalshelp'), 0));
 $add(new admin_setting_configcheckbox($prefix . 'contactphotos', $label('contactphotos'), $label('contactphotoshelp'), 0));
 
+$add(new admin_setting_configcheckbox($prefix . 'coursepath', $label('coursepath'), '', 0));
 $add(new admin_setting_configcheckbox($prefix . 'activitylinks', $label('activitylinks'), $label('activitylinkshelp'), 0));
 
 $settings->add(new admin_setting_heading($prefix . 'footersection', $label('footersection'), $label('footerhelp')));
+$add(new admin_setting_configtext($prefix . 'supporturl', $label('supporturl'), $label('weburlhelp'), '', PARAM_URL));
 $add(new admin_setting_configtext($prefix . 'contactemail', $label('contactemail'), '', '', PARAM_EMAIL));
 $add(new admin_setting_configtext($prefix . 'contactphone', $label('contactphone'), '', '', PARAM_TEXT));
 $add(new admin_setting_configtextarea($prefix . 'footerlinks', $label('footerlinks'), $label('footerlinkshelp'), '', PARAM_TEXT));

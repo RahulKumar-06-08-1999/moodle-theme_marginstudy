@@ -14,6 +14,6 @@
         <h3>{{#url}}<a href="{{.}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{text}}</p></li>{{/items}}</ul>{{/cards}}
     {{#faq}}{{#items}}<details><summary>{{label}}</summary><p>{{value}}</p></details>{{/items}}{{/faq}}
     {{#numbers}}<dl class="tf-numbers">{{#items}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/items}}</dl>{{/numbers}}
-    {{#courses}}<ul class="tf-cards">{{#items}}<li><a href="{{url}}">{{{title}}}</a>
+    {{#courses}}<ul class="tf-cards">{{#items}}<li>{{#cover}}<img src="{{.}}" alt="" loading="lazy">{{/cover}}<a href="{{url}}">{{{title}}}</a>
         {{#contacts}}<span class="tf-byline">{{{photo}}} {{name}}</span>{{/contacts}}</li>{{/items}}</ul>{{/courses}}
 </section>

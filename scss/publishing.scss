@@ -23,4 +23,8 @@ body.tf-font-serif, body.tf-font-serif :is(h1,h2,h3,h4,.navbar-brand) { font-fam
     .tf-login-end .login-wrapper { justify-content: flex-end; }
     .tf-login-start .login-container, .tf-login-end .login-container { margin-inline: 1.5rem; }
 }
+.tf-support { position: fixed; inset-inline-start: .8rem; bottom: .8rem; z-index: 3; background: var(--ms-sheet); border: 1px solid var(--ms-rule); border-radius: .3rem; padding: .45rem .7rem; }
+.tf-path ol { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.tf-path li + li::before { content: "/"; margin-inline-end: .5rem; }
+@media print { .tf-support { display: none; } }
 @media print { .tf-reel { display: block; } .tf-reel-nav { display: none; } }
