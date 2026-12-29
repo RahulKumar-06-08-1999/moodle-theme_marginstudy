@@ -21,6 +21,8 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/');
 $PAGE->force_theme('marginstudy');
 $theme = $PAGE->theme;
+// The real H5P player initialises the embedded H5P library before loading theme styles.
+\core_h5p\local\library\autoloader::register();
 $renderer = $PAGE->get_renderer('core_h5p');
 if (!($renderer instanceof \theme_marginstudy\output\core_h5p_renderer)) {
     throw new RuntimeException('H5P did not resolve the theme renderer.');
