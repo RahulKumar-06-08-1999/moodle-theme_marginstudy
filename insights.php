@@ -87,15 +87,18 @@ $totals = [
     'allcourses' => $DB->count_records_select('course', 'id <> ?', [SITEID]),
     'allenrolments' => $DB->count_records('user_enrolments'),
 ];
+echo html_writer::start_tag('dl', ['class' => 'tf-report-totals']);
 foreach ($totals as $label => $value) {
-    echo html_writer::div(get_string($label, 'theme_marginstudy') . ' (' . (int)$value . ')');
+    echo html_writer::div(html_writer::tag('dt', get_string($label, 'theme_marginstudy')) .
+        html_writer::tag('dd', (int)$value));
 }
+echo html_writer::end_tag('dl');
 $chart = new \core\chart_bar();
 $chart->set_labels(array_column($periods, 'label'));
 foreach ($series as $label => $values) {
     $chart->add_series(new \core\chart_series(get_string($label, 'theme_marginstudy'), array_map('intval', $values)));
 }
-echo $OUTPUT->render($chart);
+echo html_writer::div($OUTPUT->render($chart), 'tf-report-chart');
 $table = new html_table();
 $table->head = array_map(static fn($key) => get_string($key, 'theme_marginstudy'), ['month', ...array_keys($series)]);
 foreach ($periods as $index => $period) {

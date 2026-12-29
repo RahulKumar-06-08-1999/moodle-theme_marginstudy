@@ -47,7 +47,8 @@ study_fixture_image('homeimage', true);
 study_fixture_image('tabicon', false);
 study_fixture_image('loginimage', true);
 study_fixture_image('slide1image', true);
-foreach (['slide1title' => 'Autumn intake', 'slide2title' => 'Winter intake', 'card1title' => 'Welcome desk',
+foreach (['slide1title' => 'Autumn intake', 'slide2title' => 'Winter intake', 'slide2text' => 'Explore the winter programme and choose a course.',
+        'card1title' => 'Welcome desk', 'card1text' => 'Find enrolment guidance and meet the course team.',
         'faqrows' => "Where do I start? | Open the course directory.\nHow do I enrol? | Contact the course team.",
         'footerlinks' => 'Community | https://example.org/community', 'supporturl' => 'https://example.org/help',
         'coursepath' => 1, 'publictotals' => 1, 'contactphotos' => 1] as $key => $value) {

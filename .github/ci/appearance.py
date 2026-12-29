@@ -141,6 +141,15 @@ with sync_playwright() as pw:
     admin.get_by_role("button", name="Apply dates").click()
     expect(admin.get_by_role("link", name="Field Notes in Ecology")).to_be_visible()
     assert "from=" in admin.url and "to=" in admin.url
+    admin.wait_for_load_state("networkidle")
+    canvas = admin.locator(".tf-report-chart canvas").first
+    expect(canvas).to_be_visible(timeout=20000)
+    admin.wait_for_function("""() => {
+        const canvas = document.querySelector('.tf-report-chart canvas');
+        if (!canvas || !canvas.width || !canvas.height) return false;
+        const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        return data.some((value, index) => index % 4 === 3 && value > 0);
+    }""", timeout=20000)
     admin.screenshot(path=out / "admin-report.png")
     page.goto(root + "/theme/marginstudy/insights.php")
     expect(page.get_by_role("heading", name="Learning activity report")).to_have_count(0)
