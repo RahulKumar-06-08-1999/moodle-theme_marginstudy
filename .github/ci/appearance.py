@@ -138,6 +138,9 @@ with sync_playwright() as pw:
     admin.goto(root + "/theme/marginstudy/insights.php?months=3")
     expect(admin.get_by_role("heading", name="Learning activity report").first).to_be_visible()
     expect(admin.get_by_role("link", name="Field Notes in Ecology")).to_be_visible()
+    admin.get_by_role("button", name="Apply dates").click()
+    expect(admin.get_by_role("link", name="Field Notes in Ecology")).to_be_visible()
+    assert "from=" in admin.url and "to=" in admin.url
     admin.screenshot(path=out / "admin-report.png")
     page.goto(root + "/theme/marginstudy/insights.php")
     expect(page.get_by_role("heading", name="Learning activity report")).to_have_count(0)

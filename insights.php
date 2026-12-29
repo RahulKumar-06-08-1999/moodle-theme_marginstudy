@@ -18,14 +18,31 @@ $months = optional_param('months', 6, PARAM_INT);
 $months = in_array($months, [1, 3, 6, 12], true) ? $months : 6;
 $now = new DateTimeImmutable('now', core_date::get_user_timezone_object());
 $first = $now->modify('first day of this month')->setTime(0, 0)->modify('-' . ($months - 1) . ' months');
+$from = $first->getTimestamp();
+$until = $now->getTimestamp() + 1;
+$frominput = optional_param('from', '', PARAM_RAW_TRIMMED);
+$toinput = optional_param('to', '', PARAM_RAW_TRIMMED);
+$badperiod = false;
+if ($frominput !== '' || $toinput !== '') {
+    $startdate = DateTimeImmutable::createFromFormat('!Y-m-d', $frominput, $now->getTimezone());
+    $enddate = DateTimeImmutable::createFromFormat('!Y-m-d', $toinput, $now->getTimezone());
+    if ($startdate && $enddate && $startdate->format('Y-m-d') === $frominput && $enddate->format('Y-m-d') === $toinput
+            && $startdate <= $enddate && $enddate <= $now && $enddate < $startdate->modify('+2 years')) {
+        $first = $startdate->modify('first day of this month');
+        $months = 1 + ((int)$enddate->format('Y') - (int)$first->format('Y')) * 12
+            + (int)$enddate->format('n') - (int)$first->format('n');
+        $from = $startdate->getTimestamp();
+        $until = $enddate->modify('+1 day')->getTimestamp();
+    } else {
+        $badperiod = true;
+    }
+}
 $periods = [];
 for ($i = 0; $i < $months; $i++) {
     $start = $first->modify("+$i months");
     $periods[] = ['start' => $start->getTimestamp(), 'end' => $start->modify('+1 month')->getTimestamp(),
         'label' => userdate($start->getTimestamp(), get_string('strftimemonthyear', 'langconfig'))];
 }
-$from = $first->getTimestamp();
-$until = $now->getTimestamp() + 1;
 $series = [];
 // Fixed table and column names only; each series reads the requested period in one query.
 foreach (['registrations' => ['user', 'timecreated', ' AND deleted = 0 AND id <> ?', [(int)$CFG->siteguest]],
@@ -50,6 +67,18 @@ foreach ([1, 3, 6, 12] as $value) {
 }
 echo $OUTPUT->single_select(new moodle_url('/theme/marginstudy/insights.php'), 'months', $options, $months, null, null,
     ['label' => get_string('period', 'theme_marginstudy')]);
+if ($badperiod) {
+    echo $OUTPUT->notification(get_string('invalidperiod', 'theme_marginstudy'), 'warning');
+}
+echo html_writer::start_tag('form', ['method' => 'get', 'action' => (new moodle_url('/theme/marginstudy/insights.php'))->out(false),
+    'class' => 'tf-period']);
+foreach (['from' => $first->setTimestamp($from), 'to' => $first->setTimestamp($until - 1)] as $key => $date) {
+    echo html_writer::label(get_string($key . 'date', 'theme_marginstudy'), 'tf-' . $key);
+    echo html_writer::empty_tag('input', ['type' => 'date', 'name' => $key, 'id' => 'tf-' . $key, 'required' => 'required',
+        'max' => $now->format('Y-m-d'), 'value' => $date->format('Y-m-d'), 'class' => 'form-control']);
+}
+echo html_writer::tag('button', get_string('applyperiod', 'theme_marginstudy'), ['type' => 'submit', 'class' => 'btn btn-secondary']);
+echo html_writer::end_tag('form');
 $totals = [
     'accountcount' => $DB->count_records_select('user', 'confirmed = 1 AND suspended = 0 AND deleted = 0 AND id <> ?',
         [(int)$CFG->siteguest]),
