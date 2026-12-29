@@ -38,11 +38,11 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U moodle" --health-interval 5s --health-timeout 3s --health-retries 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {path: plugin, persist-credentials: false, fetch-depth: 0}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {repository: moodle/moodle, ref: "${{ matrix.branch }}", path: moodle, persist-credentials: false}
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: '8.3'
           extensions: pgsql, mysqli, dom, gd, intl, mbstring, soap, sodium, zip, exif, bcmath
@@ -84,13 +84,13 @@ jobs:
           php -S 127.0.0.1:8000 -t "$STUDY_WEB" > "$RUNNER_TEMP/web.log" 2>&1 &
           python plugin/.github/ci/journey.py
           python plugin/.github/ci/appearance.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: screens-${{ matrix.branch }}-${{ matrix.database }}-${{ matrix.install }}
           path: screens/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success() && matrix.branch == 'MOODLE_405_STABLE' && matrix.database == 'pgsql' && matrix.install == 'fresh'
         with:
           name: marginstudy-install-package

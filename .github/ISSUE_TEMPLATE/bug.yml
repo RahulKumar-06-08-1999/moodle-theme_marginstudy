@@ -1,0 +1,29 @@
+name: Bug report
+description: Tell Rahul Kumar what happened and how to repeat it on a test site.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Use fictional data. For a suspected security or privacy problem, [contact the maintainer privately](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/security/advisories/new)."
+  - type: input
+    id: versions
+    attributes:
+      label: Moodle and Taalfolio versions
+      description: Include the plugin release or build from Plugins overview.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "Include the page, appearance mode, browser and screen size. Mention any relevant theme setting."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Describe both. If you include screenshots, remove names, identifiers and site URLs.
+    validations:
+      required: true

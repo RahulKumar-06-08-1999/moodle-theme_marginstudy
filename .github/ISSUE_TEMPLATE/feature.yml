@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to Taalfolio and explain who would benefit.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search [existing ideas](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues?q=is%3Aissue%20label%3Aenhancement) first. If yours is already there, add a reaction or share your use case."
+  - type: textarea
+    id: need
+    attributes:
+      label: Who needs this and what are they trying to do?
+      placeholder: "A training centre wants a different course directory layout for visitors on phones."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: What would a successful outcome look like?
+      description: Describe a real task and how someone could tell the improvement works.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle this today?
+      description: Optional. A workaround helps other sites understand the trade-off.

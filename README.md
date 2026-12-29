@@ -1,8 +1,10 @@
 # Taalfolio for Moodle
 
-Taalfolio is a free Moodle theme for schools and training teams. An administrator can give visitors a branded course directory and answers about enrolment. After sign-in, a learner can reopen the last course they visited, check their calendar and switch a long activity to reading width. Teachers keep the familiar course editing controls.
+Created and maintained by **[Rahul Kumar](https://github.com/RahulKumar-06-08-1999)** · Moodle theme built on Boost · GPL-3.0-or-later
 
-For example, a training centre can put its next intake, course categories and a contact link on the public homepage. A returning learner sees their own dashboard and resumes a course. The theme changes how Moodle presents existing content. Course creation, enrolment and grading use Moodle’s normal workflows.
+**Give visitors a course directory and returning learners a place to pick up where they left off.** A site administrator can arrange a school or training centre’s homepage, set its own colours and logos, and make enrolment information easy to find. Signed-in learners can reopen a recent course or switch to a comfortable reading width.
+
+[Download the beta](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/tag/v0.0.1-beta) · [Set up a learning site](#set-up-your-first-learning-site) · [Dark homepage preview](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/download/v0.0.1-beta/taalfolio-dark-home.png) · [Test results](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/actions/workflows/moodle.yml) · [Feedback](#feedback-and-contributions)
 
 ![Taalfolio dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
@@ -41,9 +43,15 @@ The display name is **Taalfolio**. Its established Moodle component ID is `theme
 
 Taalfolio targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. Moodle stores the chosen reading width and account appearance mode as user preferences and includes them in privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
 
-## Support
+## Feedback and contributions
 
-Use the [issue tracker](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues) and include the Moodle version, browser, course format and steps. The [acceptance workflow](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/actions/workflows/moodle.yml) installs a packaged copy on disposable Moodle sites and tests browser journeys with fictional users.
+| What you want to share | How to reach Rahul Kumar |
+| --- | --- |
+| Something went wrong | [Report a bug](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new?template=bug.yml) with the Moodle version, plugin version and steps. |
+| A feature would help your team | [Suggest a feature](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new?template=feature.yml) or add your use case to an existing idea. |
+| A suspected security or privacy issue | [Send a private report](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/security/advisories/new). |
+
+Contributions are welcome. For a code change, explain the user-facing outcome, link the relevant issue and describe how you tested it. For public examples and screenshots, use fictional site and learner data.
 
 ## Maintainer and reuse
 
