@@ -51,6 +51,9 @@
 .pagelayout-login #login input.form-control::placeholder { color: var(--ms-type); opacity: 1; }
 .pagelayout-login #login .toggle-sensitive-btn .icon { color: inherit; }
 .pagelayout-login .login-container .login-cookiesnotice .btn-link { color: var(--ms-link); }
+// Changing the device theme should switch foreground and background together.
+// Interpolating between inverted colours briefly makes button text unreadable.
+.pagelayout-login .login-container .btn { transition-property: box-shadow; }
 @media (min-width: 768px) {
     .tf-signin-box.tf-signin-split {
         display: grid;
