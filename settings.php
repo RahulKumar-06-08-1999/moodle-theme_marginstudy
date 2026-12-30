@@ -69,7 +69,7 @@ if ($ADMIN->fulltree) {
     require(__DIR__ . '/settings/publishing.php');
 
     foreach (['light', 'dark'] as $mode) {
-        $settings->add(new admin_setting_heading($prefix . $mode . 'settings', $label($mode . 'settings'), $label('colours_help')));
+        $settings->add(new \theme_marginstudy\admin\palette_heading($mode));
         foreach (\theme_marginstudy\local\design::colours(null, $mode) as $key => $default) {
             $add(new \theme_marginstudy\admin\hex_colour($prefix . $mode . $key, $label('colour' . $key), '', '', null, false));
         }

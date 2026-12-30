@@ -51,7 +51,7 @@ The display name is **Taalfolio**. Its established Moodle component ID is `theme
 1. Download the installable **taalfolio-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/releases).
 2. In **Site administration → Plugins → Install plugins**, upload the ZIP and complete notifications. For a manual install place the `marginstudy` directory under the Moodle web root's `theme` directory.
 3. Open **Site administration → Appearance → Themes**, select **Taalfolio** and confirm. Select the previously used theme to switch back.
-4. In the Taalfolio settings, choose a preset or customise the 22 light and 22 dark colours. Configure the logos, category layout and optional site-home panels.
+4. Choose a preset or customise the 22 light and 22 dark colours. After saving, open **Saved text contrast** under each colour mode. It lists the effective foreground and background, their ratio, and links to settings for pairs below the normal-text target of 4.5:1. Configure the logos, category layout and optional site-home panels.
 
 ## Try the theme
 

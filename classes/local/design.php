@@ -43,6 +43,21 @@ final class design {
         return $base;
     }
 
+    /** WCAG relative-luminance contrast for two resolved six-digit sRGB colours. */
+    public static function contrast_ratio(string $foreground, string $background): float {
+        $luminance = static function(string $hex): float {
+            $channels = [];
+            foreach (str_split(substr($hex, 1), 2) as $channel) {
+                $value = hexdec($channel) / 255;
+                $channels[] = $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+            }
+            return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+        };
+        $a = $luminance($foreground);
+        $b = $luminance($background);
+        return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+    }
+
     /** Emit properties from validated hex codes only. */
     public static function variables($settings, string $mode): string {
         $css = "color-scheme: $mode;\n";

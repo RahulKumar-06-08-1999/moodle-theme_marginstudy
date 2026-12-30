@@ -21,6 +21,13 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/');
 $PAGE->force_theme('marginstudy');
 $theme = $PAGE->theme;
+$dark = \theme_marginstudy\local\design::colours((object) ['darkheadtext' => '#abc'], 'dark');
+if ($dark['headtext'] !== '#aabbcc' || \theme_marginstudy\local\design::contrast_ratio('#ffffff', '#ffffff') !== 1.0 ||
+        abs(\theme_marginstudy\local\design::contrast_ratio('#000000', '#ffffff') - 21.0) > 0.00001 ||
+        \theme_marginstudy\local\design::contrast_ratio('#777777', '#ffffff') >= 4.5 ||
+        \theme_marginstudy\local\design::contrast_ratio('#767676', '#ffffff') < 4.5) {
+    throw new RuntimeException('Unexpected contrast at an sRGB reference value or normal-text threshold.');
+}
 // The real H5P player initialises the embedded H5P library before loading theme styles.
 \core_h5p\local\library\autoloader::register();
 $renderer = $PAGE->get_renderer('core_h5p');
