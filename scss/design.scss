@@ -122,6 +122,21 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
         a:not(.btn) { text-decoration: underline; }
     }
 }
+@media (max-width: 575.98px) {
+    #page-header, #page-header .page-context-header, #page-navbar, #page-navbar nav,
+    #page-header .breadcrumb, #page-navbar .breadcrumb {
+        min-width: 0;
+        max-width: 100%;
+    }
+    #page-header .breadcrumb, #page-navbar .breadcrumb { flex-wrap: wrap; white-space: normal; }
+    #page-header .breadcrumb-item, #page-navbar .breadcrumb-item,
+    #page-header .breadcrumb-item a, #page-navbar .breadcrumb-item a {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
 @media (max-width: 389px) {
     .navbar.fixed-top { padding-inline: .35rem; }
     .navbar.fixed-top .navbar-brand .logo { max-width: 2.65rem; }
