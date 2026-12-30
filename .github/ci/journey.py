@@ -63,7 +63,18 @@ with sync_playwright() as pw:
             parseFloat(style.lineHeight) >= parseFloat(style.fontSize) * 1.8;
     }"""), "Reading preferences did not reach Moodle page content"
     learner.set_viewport_size({"width": 360, "height": 800})
-    assert learner.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    learner.wait_for_load_state("networkidle")
+    # Wait for Boost's drawer to settle after resizing, then measure the page and the actual text.
+    learner.evaluate("""async () => {
+        await document.fonts.ready;
+        await Promise.allSettled(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished));
+    }""")
+    learner.screenshot(path=out / "reading-mobile.png")
+    assert learner.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), learner.evaluate("""() =>
+        [document.documentElement.scrollWidth, ...Array.from(document.querySelectorAll('body *'))
+        .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+        .slice(0, 14).map(el => [el.id, el.className, el.getBoundingClientRect().right])]""")
+    assert prose.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     learner.set_viewport_size({"width": 1366, "height": 900})
     again = login(browser, "learner")
     again.goto(course)
