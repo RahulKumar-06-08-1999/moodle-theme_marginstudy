@@ -12,7 +12,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_marginstudy';
-$plugin->version = 2026123003;
+$plugin->version = 2026123004;
 $plugin->release = '0.0.1-beta';
 $plugin->requires = 2024100700;
 $plugin->maturity = MATURITY_BETA;

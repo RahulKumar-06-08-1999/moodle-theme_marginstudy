@@ -39,6 +39,18 @@
 .tf-signin-instructions { margin-block-start: 1rem; }
 .tf-signin-box #region-main-box { min-width: 0; }
 .tf-signin-box #region-main.login-container { width: 100%; max-width: none; margin: 0; box-shadow: none; }
+// Keep the native login fields, hints and controls on one palette in both Boost versions.
+.pagelayout-login #login input.form-control,
+.pagelayout-login #login input.form-control:focus,
+.pagelayout-login #login .toggle-sensitive-btn {
+    color: var(--ms-type);
+    background-color: var(--ms-tint);
+    border-color: var(--ms-link);
+}
+.pagelayout-login #login #username { width: 100%; max-width: 100%; }
+.pagelayout-login #login input.form-control::placeholder { color: var(--ms-type); opacity: 1; }
+.pagelayout-login #login .toggle-sensitive-btn .icon { color: inherit; }
+.pagelayout-login .login-container .login-cookiesnotice .btn-link { color: var(--ms-link); }
 @media (min-width: 768px) {
     .tf-signin-box.tf-signin-split {
         display: grid;

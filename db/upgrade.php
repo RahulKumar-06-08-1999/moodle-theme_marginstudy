@@ -31,5 +31,8 @@ function xmldb_theme_marginstudy_upgrade($oldversion): bool {
     if ($oldversion < 2026123003) {
         upgrade_plugin_savepoint(true, 2026123003, 'theme', 'marginstudy');
     }
+    if ($oldversion < 2026123004) {
+        upgrade_plugin_savepoint(true, 2026123004, 'theme', 'marginstudy');
+    }
     return true;
 }
