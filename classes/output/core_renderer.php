@@ -128,6 +128,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $courseid = $page->course->id;
         $context = \context_course::instance($courseid);
         $reading = get_user_preferences('theme_marginstudy_width', 'full') === 'reading';
+        $textsize = (int) get_user_preferences('theme_marginstudy_textsize', 100);
+        $sizes = [];
+        foreach ([100, 115, 130, 150] as $size) {
+            $sizes[] = ['value' => $size, 'selected' => $size === $textsize];
+        }
         $links = [];
         if ($isactivity && !empty($page->theme->settings->activitylinks) && $page->cm) {
             $info = get_fast_modinfo($courseid);
@@ -159,6 +164,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $data = [
             'links' => $links, 'haslinks' => (bool) $links, 'courseid' => $courseid,
             'reading' => $reading, 'canswitch' => $iscourse,
+            'readingsizes' => $sizes, 'textsize' => in_array($textsize, [115, 130, 150], true) ? $textsize : 100,
+            'spacing' => (bool) get_user_preferences('theme_marginstudy_spacing', false),
+            'underline' => (bool) get_user_preferences('theme_marginstudy_underline', false),
+            'readingaction' => (new \moodle_url('/theme/marginstudy/reading.php'))->out(false),
             'nextwidth' => $reading ? 'full' : 'reading',
             'switchlabel' => get_string($reading ? 'wide' : 'narrow', 'theme_marginstudy'),
             'action' => (new \moodle_url('/theme/marginstudy/width.php'))->out(false), 'sesskey' => sesskey(),

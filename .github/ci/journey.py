@@ -4,6 +4,7 @@ import os
 import shutil
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
+from accessibility import check_accessibility
 
 root = "http://127.0.0.1:8000"
 fixture = json.loads((Path(os.environ["RUNNER_TEMP"]) / "study-fixture.json").read_text())
@@ -40,9 +41,38 @@ with sync_playwright() as pw:
     expect(tools.get_by_role("link", name="Course settings")).to_have_count(0)
     tools.get_by_role("button", name="Use reading width").click()
     expect(learner.locator(".ms-reading")).to_be_visible()
+    summary = tools.locator(".tf-reading summary")
+    summary.focus()
+    learner.keyboard.press("Enter")
+    learner.keyboard.press("Tab")
+    expect(learner.locator("#tf-textsize")).to_be_focused()
+    tools.get_by_label("Text size", exact=True).select_option("150")
+    tools.get_by_label("Increase line and word spacing").check()
+    tools.get_by_label("Underline links in course text").check()
+    check_accessibility(learner, ".tf-reading")
+    learner.screenshot(path=out / "reading-preferences.png", full_page=True)
+    tools.get_by_role("button", name="Save reading preferences").click()
+    expect(learner.locator(".tf-text-150.tf-spaced.tf-underlined")).to_be_visible()
     learner.goto(activity)
     expect(learner.locator(".ms-reading")).to_be_visible()
     expect(learner.get_by_text("Choose a small patch of ground.", exact=False)).to_be_visible()
+    prose = learner.get_by_text("Choose a small patch of ground.", exact=False)
+    assert prose.evaluate("""el => {
+        const style = getComputedStyle(el);
+        return parseFloat(style.fontSize) >= parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.49 &&
+            parseFloat(style.lineHeight) >= parseFloat(style.fontSize) * 1.8;
+    }"""), "Reading preferences did not reach Moodle page content"
+    learner.set_viewport_size({"width": 360, "height": 800})
+    assert learner.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    learner.set_viewport_size({"width": 1366, "height": 900})
+    again = login(browser, "learner")
+    again.goto(course)
+    expect(again.locator(".tf-text-150.tf-spaced.tf-underlined")).to_be_visible()
+    again.locator(".tf-reading summary").click()
+    again.get_by_role("button", name="Reset text settings").click()
+    expect(again.locator(".tf-text-100.ms-reading")).to_be_visible()
+    expect(again.locator(".tf-underlined, .tf-spaced")).to_have_count(0)
+    again.context.close()
     assert learner.locator('#region-main > [role="main"]').evaluate("(el) => getComputedStyle(el).maxWidth") != "none"
     learner.locator(".ms-tools").get_by_role("link", name="Course home").click()
     learner.wait_for_load_state("networkidle")

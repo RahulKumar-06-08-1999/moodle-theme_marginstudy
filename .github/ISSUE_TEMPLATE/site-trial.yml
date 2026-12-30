@@ -1,0 +1,37 @@
+name: Share a site trial
+description: Tell Rahul Kumar what happened on an independent Moodle site. No site name or personal details needed.
+title: "[Site trial] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Leave out names, URLs, credentials, learner data, client information and private course files. For security concerns use the private security reporting process.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you try it?
+      options:
+        - Personal test site
+        - Organisational pilot
+        - Production site
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Moodle version and plugin build
+      description: Find the numeric build in the plugins overview.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you try and what happened?
+      description: Include the layout, browser, device and assistive technology when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: Which change would help you most?
+      description: Describe the task you want to complete.

@@ -109,6 +109,33 @@ body {
     border-radius: .25rem;
 }
 .ms-tools :focus-visible { outline: 3px solid var(--ms-ink); outline-offset: 2px; }
+.tf-reading { max-width: 100%; }
+.tf-reading[open] { flex-basis: 100%; }
+.tf-reading summary { cursor: pointer; font-weight: 600; }
+.ms-tools .tf-reading form {
+    display: grid; gap: .8rem; margin: .75rem 0 0; padding: 1rem;
+    border-radius: .3rem; background: var(--ms-sheet); color: var(--ms-type);
+}
+.tf-reading form > div { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.tf-reading select { background: var(--ms-sheet); color: var(--ms-type); border: 1px solid currentColor; padding: .4rem; }
+.tf-reading label, .tf-reading p { margin: 0; }
+.tf-reading button:first-child { background: var(--ms-ink); color: var(--ms-onink); }
+// Change prose only. Avoid scaling Moodle's navigation, form controls and embedded players.
+@each $size in 115, 130, 150 {
+    body:has(.ms-tools.tf-text-#{$size}) #region-main [role="main"] :is(.no-overflow, .summary, .description, .generalbox) {
+        font-size: #{$size * .01}rem;
+        overflow-wrap: anywhere;
+    }
+}
+body:has(.ms-tools.tf-spaced) #region-main [role="main"] :is(.no-overflow, .summary, .description, .generalbox) {
+    line-height: 1.85;
+    word-spacing: .16em;
+    letter-spacing: .04em;
+}
+body:has(.ms-tools.tf-underlined) #region-main [role="main"] a:not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: .17em;
+}
 body:has(.ms-reading) #region-main > [role="main"] { max-width: 72ch; margin-inline: auto; }
 .block.card { border: 1px solid var(--ms-rule); border-top: .22rem solid var(--ms-ink); border-radius: .3rem; }
 .course-content .sectionname { color: var(--ms-ink); }

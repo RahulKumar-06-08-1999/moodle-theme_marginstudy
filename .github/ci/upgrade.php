@@ -25,7 +25,7 @@ if (($argv[1] ?? '') === 'before') {
     set_config('palette', 'indigo', 'theme_marginstudy');
     set_user_preference('theme_marginstudy_width', 'reading', $admin);
 } else {
-    if ((int) get_config('theme_marginstudy', 'version') !== 2026123004 ||
+    if ((int) get_config('theme_marginstudy', 'version') !== 2026123005 ||
             get_config('theme_marginstudy', 'palette') !== 'indigo' ||
             get_user_preferences('theme_marginstudy_width', '', $admin) !== 'reading' ||
             get_config('theme_marginstudy', 'homeenabled')) {

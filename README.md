@@ -19,6 +19,12 @@ If you try the theme on a test site, [tell Rahul Kumar](https://github.com/Rahul
 
 ## Appearance and site home
 
+### Personal reading preferences
+
+On a course page, expand **Reading preferences**. Choose 100%, 115%, 130% or 150% text, add more space between lines and words, or underline links. Save to use your choices across courses and Moodle activity descriptions on other devices. **Reset text settings** clears the three choices. Your existing reading width and colour mode stay independent. Embedded players, PDFs and images control their own text. The theme stores these settings as Moodle user preferences and includes them in the privacy export.
+
+### Accessible imagery and layout
+
 For the welcome banner, each slide and each card, use **alternative text** to describe details a visitor would miss without seeing the image. For example, a campus map might need “The accessible entrance is on Oak Street, opposite the library.” Leave the field empty for decoration or when the visible text already says the same thing. Existing images stay decorative until you add a description.
 
 The [browser tests](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/blob/main/.github/ci/appearance.py) exercise light and dark layouts, the keyboard appearance menu and the accessible names of images. Automated axe-core checks cover the custom homepage, appearance controls and branded sign-in pages including Moodle's login form. Check your own colours, content and sign-in providers with a keyboard and screen reader before rollout.
@@ -69,6 +75,8 @@ The display name is **Taalfolio**. Its established Moodle component ID is `theme
 Taalfolio targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It uses local styles and system fonts. Moodle provides recent course information. Moodle stores the chosen reading width and account appearance mode as user preferences and includes them in privacy exports. The theme has no external tracking service or configuration secrets. Embedded content and third-party course formats can supply their own layouts.
 
 ## Feedback and contributions
+
+[Share an independent site trial](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/issues/new?template=site-trial.yml) if you tried the theme. Mention the Moodle version, theme build and one task you could or could not finish. Reporting is voluntary and public. Omit site addresses, personal information and screenshots containing real user data.
 
 | What you want to share | How to reach Rahul Kumar |
 | --- | --- |

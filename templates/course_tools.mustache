@@ -1,5 +1,5 @@
 {{! SPDX-License-Identifier: GPL-3.0-or-later }}
-<div class="ms-tools {{#reading}}ms-reading{{/reading}}">
+<div class="ms-tools tf-text-{{textsize}} {{#spacing}}tf-spaced{{/spacing}} {{#underline}}tf-underlined{{/underline}} {{#reading}}ms-reading{{/reading}}">
     {{#haslinks}}<nav aria-label="{{#str}}coursetools, theme_marginstudy{{/str}}">
         {{#links}}<a href="{{url}}">{{label}}</a>{{/links}}
     </nav>{{/haslinks}}
@@ -8,5 +8,23 @@
         <input type="hidden" name="courseid" value="{{courseid}}">
         <input type="hidden" name="width" value="{{nextwidth}}">
         <button type="submit">{{switchlabel}}</button>
-    </form>{{/canswitch}}
+    </form>
+    <details class="tf-reading">
+        <summary>{{#str}}readingoptions, theme_marginstudy{{/str}}</summary>
+        <form action="{{readingaction}}" method="post">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="courseid" value="{{courseid}}">
+            <p>{{#str}}readinghelp, theme_marginstudy{{/str}}</p>
+            <div>
+                <label for="tf-textsize">{{#str}}textsize, theme_marginstudy{{/str}}</label>
+                <select id="tf-textsize" name="textsize">
+                    {{#readingsizes}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{value}}%</option>{{/readingsizes}}
+                </select>
+            </div>
+            <label><input type="checkbox" name="spacing" value="1" {{#spacing}}checked{{/spacing}}> {{#str}}spacing, theme_marginstudy{{/str}}</label>
+            <label><input type="checkbox" name="underline" value="1" {{#underline}}checked{{/underline}}> {{#str}}underline, theme_marginstudy{{/str}}</label>
+            <div><button type="submit">{{#str}}savereading, theme_marginstudy{{/str}}</button>
+                <button type="submit" name="resetreading" value="1">{{#str}}resetreading, theme_marginstudy{{/str}}</button></div>
+        </form>
+    </details>{{/canswitch}}
 </div>
