@@ -1,27 +1,12 @@
 """Exercise the native and branded sign-in pages on the disposable Moodle site."""
 import os
 import shutil
-import subprocess
-from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-cli = Path("moodle/admin/cli")
 root = "http://127.0.0.1:8000"
 title = "Northbank Arts & Sciences"
 welcome = "Welcome back.\nUse your learning account."
-
-
-def setting(key, value):
-    subprocess.run(["php", str(cli / "cfg.php"), "--component=theme_marginstudy",
-                    "--name=" + key, "--set=" + value], check=True)
-
-
-def visit(page, layout):
-    setting("loginlayout", layout)
-    subprocess.run(["php", str(cli / "purge_caches.php")], check=True)
-    page.goto(root + "/login/index.php")
-    expect(page.locator("#username")).to_be_visible()
 
 
 with sync_playwright() as pw:
@@ -30,11 +15,19 @@ with sync_playwright() as pw:
     page.goto(root + "/login/index.php")
     expect(page.locator("#username")).to_be_visible()
     expect(page.locator(".tf-signin-intro")).to_have_count(0)
-    setting("logintitle", title)
-    setting("loginwelcome", welcome)
-    setting("loginposition", "end")
+    admin = browser.new_page()
+    admin.goto(root + "/login/index.php")
+    admin.locator("#username").fill("admin")
+    admin.locator("#password").fill(os.environ["STUDY_PASS"])
+    admin.locator('form:has(#password) button[type="submit"]').click()
     for layout in ["card", "split"]:
-        visit(page, layout)
+        admin.goto(root + "/admin/settings.php?section=themesettingmarginstudy")
+        admin.get_by_label("Sign-in layout", exact=True).select_option(layout)
+        admin.get_by_label("Welcome heading", exact=True).fill(title)
+        admin.get_by_label("Welcome message", exact=True).fill(welcome)
+        admin.get_by_label("Sign-in panel position on wide screens", exact=True).select_option("end")
+        admin.get_by_role("button", name="Save changes", exact=True).click()
+        page.goto(root + "/login/index.php")
         expect(page.locator(".tf-signin-title")).to_have_text(title)
         expect(page.locator(".tf-signin-message")).to_have_text(welcome)
         assert page.locator(".tf-signin-logo").evaluate("el => el.decode().then(() => el.naturalWidth > 0)")
