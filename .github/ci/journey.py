@@ -63,7 +63,12 @@ with sync_playwright() as pw:
             parseFloat(style.lineHeight) >= parseFloat(style.fontSize) * 1.8;
     }"""), "Reading preferences did not reach Moodle page content"
     learner.set_viewport_size({"width": 360, "height": 800})
+    # A real phone opens the activity directly, without an inherited desktop course drawer.
+    learner.reload()
     learner.wait_for_load_state("networkidle")
+    if learner.locator(".drawer.drawer-left.show").count():
+        learner.keyboard.press("Escape")
+        learner.locator(".drawer.drawer-left.show").wait_for(state="hidden")
     # Wait for Boost's drawer to settle after resizing, then measure the page and the actual text.
     learner.evaluate("""async () => {
         await document.fonts.ready;
@@ -72,8 +77,8 @@ with sync_playwright() as pw:
     learner.screenshot(path=out / "reading-mobile.png")
     assert learner.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), learner.evaluate("""() =>
         [document.documentElement.scrollWidth, ...Array.from(document.querySelectorAll('body *'))
-        .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
-        .slice(0, 14).map(el => [el.id, el.className, el.getBoundingClientRect().right])]""")
+        .filter(el => !el.closest('.drawer') && el.getBoundingClientRect().right > innerWidth + 1)
+        .slice(0, 20).map(el => [el.id, String(el.className).slice(0,32), el.getBoundingClientRect().right])]""")
     assert prose.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     learner.set_viewport_size({"width": 1366, "height": 900})
     again = login(browser, "learner")
