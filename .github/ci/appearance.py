@@ -79,7 +79,14 @@ with sync_playwright() as pw:
     menu = page.locator(".navbar-toggler-icon:visible")
     assert menu.evaluate("el => getComputedStyle(el).borderTopStyle") == "solid"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    helpdesk = page.get_by_role("link", name="Get help", exact=True)
+    expect(helpdesk).to_be_visible()
+    assert helpdesk.evaluate("el => getComputedStyle(el).position") == "static"
+    panels = page.locator(".ms-home").bounding_box()
+    assert helpdesk.bounding_box()["y"] >= panels["y"] + panels["height"] - 1
     page.screenshot(path=out / "mobile-home.png")
+    helpdesk.focus()
+    expect(helpdesk).to_be_in_viewport()
     search = page.locator(".ms-home-search")
     search.get_by_role("searchbox").fill("Ecology")
     search.get_by_role("button", name="Search").click()
