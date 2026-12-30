@@ -13,6 +13,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $THEME->name = 'marginstudy';
 $THEME->parents = ['boost'];
+if (in_array($THEME->settings->loginlayout ?? 'default', ['card', 'split'], true)) {
+    $THEME->layouts['login'] = ['file' => 'signin.php', 'regions' => [], 'options' => ['langmenu' => true]];
+}
 $THEME->sheets = [];
 $THEME->scss = static function($theme) {
     return theme_marginstudy_main_scss($theme);

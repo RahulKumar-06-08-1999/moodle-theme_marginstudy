@@ -5,7 +5,7 @@ labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: "Search [existing ideas](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues?q=is%3Aissue%20label%3Aenhancement) first. If yours is already there, add a reaction or share your use case."
+      value: "Search [existing ideas](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/issues?q=is%3Aissue%20label%3Aenhancement) first. If yours is already there, add a reaction or share your use case."
   - type: textarea
     id: need
     attributes:

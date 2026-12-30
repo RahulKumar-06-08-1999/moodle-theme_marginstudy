@@ -1,0 +1,34 @@
+{{!
+    SPDX-License-Identifier: GPL-3.0-or-later
+    @template theme_marginstudy/signin
+    Example context (json):
+    {"output": {}, "split": true, "title": "Northbank Learning", "welcome": "Sign in to your courses."}
+}}
+{{> theme_boost/head }}
+<body {{{bodyattributes}}}>
+{{> core/local/toast/wrapper }}
+<div id="page-wrapper">
+    {{{output.standard_top_of_body_html}}}
+    <div id="page" class="tf-signin-page">
+        <div id="page-content" class="tf-signin-frame">
+            <div class="tf-signin-box {{#split}}tf-signin-split{{/split}}">
+                <header class="tf-signin-intro">
+                    {{#logo}}<img class="tf-signin-logo" src="{{logo}}" alt="">{{/logo}}
+                    <h2 class="tf-signin-title">{{title}}</h2>
+                    {{#welcome}}<p class="tf-signin-message">{{welcome}}</p>{{/welcome}}
+                    {{#instructions}}<div class="tf-signin-instructions">{{{instructions}}}</div>{{/instructions}}
+                </header>
+                <div id="region-main-box">
+                    <div id="region-main" class="login-container">{{{output.main_content}}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{> theme_boost/footer }}
+</div>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() { M.util.js_complete('theme_boost/loader'); });
+{{/js}}

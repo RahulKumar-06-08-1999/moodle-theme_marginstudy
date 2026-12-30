@@ -4,16 +4,16 @@ Created and maintained by **[Rahul Kumar](https://github.com/RahulKumar-06-08-19
 
 **Give visitors a course directory and returning learners a place to pick up where they left off.** A site administrator can arrange a school or training centre’s homepage, set its own colours and logos, and make enrolment information easy to find. Signed-in learners can reopen a recent course or switch to a comfortable reading width.
 
-[Download the beta](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/tag/v0.0.1-beta) · [Set up a learning site](#set-up-your-first-learning-site) · [Dark homepage preview](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases/download/v0.0.1-beta/taalfolio-dark-home.png) · [Test results](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/actions/workflows/moodle.yml) · [Feedback](#feedback-and-contributions)
+[Download the beta](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/releases/tag/v0.0.1-beta) · [Set up a learning site](#set-up-your-first-learning-site) · [Dark homepage preview](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/releases/download/v0.0.1-beta/taalfolio-dark-home.png) · [Test results](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/actions/workflows/moodle.yml) · [Feedback](#feedback-and-contributions)
 
 ## Beta status
 
-| As of 29 December 2026 | Current status |
+| As of 30 December 2026 | Current status |
 | --- | --- |
 | Moodle Marketplace | Submitted for review. Approval is pending. |
 | External use | The maintainer has received no confirmed reports of production use by other sites. |
 
-If you try the theme on a test site, [tell Rahul Kumar](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new/choose) which Moodle version, homepage layout and appearance mode you used.
+If you try the theme on a test site, [tell Rahul Kumar](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/issues/new/choose) which Moodle version, homepage layout and appearance mode you used.
 
 ![Taalfolio dashboard with the last course, upcoming activity and calendar](pix/screenshot.jpg)
 
@@ -21,7 +21,19 @@ If you try the theme on a test site, [tell Rahul Kumar](https://github.com/Rahul
 
 Site administrators can upload header logos and a banner, choose separate light and dark colours, and arrange ten site-home positions using the banner, course search, visible categories and two editable content areas. Sections can be stacked or paired on wide screens and collapse to one column on mobile. The custom home is opt-in. On Moodle 5.2, also turn on **Enable Home** in Site administration. Category links follow Moodle visibility and can use a grid or a list.
 
-The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/blob/main/docs/design-review.md).
+The navigation bar includes an **Appearance** menu for light, dark, device or site default. Signed-in users keep their choice across sessions. Guests keep it for the browser session. See the [market comparison and review walkthrough](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/blob/main/docs/design-review.md).
+
+## Design the sign-in page
+
+Open **Site administration → Appearance → Themes → Taalfolio → Sign-in page**. Earlier beta builds offered a sign-in background image and panel position. This build adds two layouts with editable welcome content.
+
+| Sign-in layout | What visitors see |
+| --- | --- |
+| Moodle default | The usual sign-in page for the installed Moodle version. Existing sites start here after upgrading. |
+| Welcome card | A compact card with your logo, heading and message above the sign-in form. |
+| Split welcome and form | A welcome panel beside the form on wide screens. The panels stack on phones. |
+
+Choose a layout, enter a heading and message, and optionally upload a sign-in logo and background image. A blank heading uses your site name. On wide screens you can align the branded design to the start, middle or end of the page. Save changes and open the sign-in page in a private browser window to preview it. Moodle supplies the form, configured identity providers and password recovery. Sites that redirect visitors straight to an external identity provider show that provider’s sign-in page.
 
 ## Set up your first learning site
 
@@ -36,7 +48,7 @@ The display name is **Taalfolio**. Its established Moodle component ID is `theme
 
 ## Install and enable
 
-1. Download the installable **marginstudy-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/releases).
+1. Download the installable **taalfolio-0.0.1-beta.zip** from [Releases](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/releases).
 2. In **Site administration → Plugins → Install plugins**, upload the ZIP and complete notifications. For a manual install place the `marginstudy` directory under the Moodle web root's `theme` directory.
 3. Open **Site administration → Appearance → Themes**, select **Taalfolio** and confirm. Select the previously used theme to switch back.
 4. In the Taalfolio settings, choose a preset or customise the 22 light and 22 dark colours. Configure the logos, category layout and optional site-home panels.
@@ -56,9 +68,9 @@ Taalfolio targets Moodle 4.5 and 5.2 and requires the bundled Boost theme. It us
 
 | What you want to share | How to reach Rahul Kumar |
 | --- | --- |
-| Something went wrong | [Report a bug](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new?template=bug.yml) with the Moodle version, plugin version and steps. |
-| A feature would help your team | [Suggest a feature](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/issues/new?template=feature.yml) or add your use case to an existing idea. |
-| A suspected security or privacy issue | [Send a private report](https://github.com/RahulKumar-06-08-1999/moodle-theme_marginstudy/security/advisories/new). |
+| Something went wrong | [Report a bug](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/issues/new?template=bug.yml) with the Moodle version, plugin version and steps. |
+| A feature would help your team | [Suggest a feature](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/issues/new?template=feature.yml) or add your use case to an existing idea. |
+| A suspected security or privacy issue | [Send a private report](https://github.com/RahulKumar-06-08-1999/moodle-theme_taalfolio/security/advisories/new). |
 
 Contributions are welcome. For a code change, explain the user-facing outcome, link the relevant issue and describe how you tested it. For public examples and screenshots, use fictional site and learner data.
 

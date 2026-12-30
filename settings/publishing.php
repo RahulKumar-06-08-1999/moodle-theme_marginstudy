@@ -12,18 +12,25 @@
 defined('MOODLE_INTERNAL') || die();
 
 $settings->add(new admin_setting_heading($prefix . 'identitysection', $label('identitysection'), ''));
-foreach (['tabicon', 'loginimage'] as $key) {
-    $add(new admin_setting_configstoredfile($prefix . $key, $label($key), '', $key, 0, $files));
-}
+$add(new admin_setting_configstoredfile($prefix . 'tabicon', $label('tabicon'), '', 'tabicon', 0, $files));
 $add(new admin_setting_configselect($prefix . 'fontstyle', $label('fontstyle'), '', 'workbook', [
     'workbook' => $label('fontworkbook'), 'sans' => $label('fontsans'), 'serif' => $label('fontserif'),
-]));
-$add(new admin_setting_configselect($prefix . 'loginposition', $label('loginposition'), '', 'middle', [
-    'start' => $label('startside'), 'middle' => $label('middle'), 'end' => $label('endside'),
 ]));
 $add(new admin_setting_configcheckbox($prefix . 'showindex', $label('showindex'), '', 1));
 $add(new admin_setting_configselect($prefix . 'homeaudience', $label('homeaudience'), '', 'all', [
     'all' => $label('audienceall'), 'guest' => $label('audienceguest'), 'member' => $label('audiencemember'),
+]));
+$settings->add(new admin_setting_heading($prefix . 'signinsection', $label('signinsection'), $label('signinhelp')));
+$add(new admin_setting_configselect($prefix . 'loginlayout', $label('loginlayout'), '', 'default', [
+    'default' => $label('logindefault'), 'card' => $label('logincard'), 'split' => $label('loginsplit'),
+]));
+$add(new admin_setting_configtext($prefix . 'logintitle', $label('logintitle'), $label('logintitlehelp'), '', PARAM_TEXT));
+$add(new admin_setting_configtextarea($prefix . 'loginwelcome', $label('loginwelcome'), '', '', PARAM_TEXT));
+foreach (['loginlogo', 'loginimage'] as $key) {
+    $add(new admin_setting_configstoredfile($prefix . $key, $label($key), '', $key, 0, $files));
+}
+$add(new admin_setting_configselect($prefix . 'loginposition', $label('loginposition'), '', 'middle', [
+    'start' => $label('startside'), 'middle' => $label('middle'), 'end' => $label('endside'),
 ]));
 $settings->add(new admin_setting_heading($prefix . 'storysection', $label('storysection'), $label('storyhelp')));
 foreach (['slide' => 3, 'card' => 4] as $type => $maximum) {

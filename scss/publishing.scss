@@ -1,5 +1,54 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 .tf-panel { min-width: 0; }
+.pagelayout-login #page.tf-signin-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+}
+#page-content.tf-signin-frame {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+.tf-signin-box {
+    width: 100%;
+    max-width: 30rem;
+    min-width: 0;
+    margin-block: 1rem;
+    border: 1px solid var(--ms-rule);
+    border-radius: .65rem;
+    background: var(--ms-sheet);
+    overflow-wrap: anywhere;
+}
+.tf-signin-box .tf-signin-intro,
+.tf-signin-box #region-main.login-container {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+.tf-signin-box .tf-signin-intro {
+    background: var(--ms-tint);
+    color: var(--ms-type);
+    border-radius: .65rem .65rem 0 0;
+}
+.tf-signin-title { color: var(--ms-heading); font-size: 1.6rem; font-weight: 650; margin: 0; }
+.tf-signin-logo { display: block; max-width: min(100%, 12rem); max-height: 4rem; margin-block-end: 1rem; }
+.tf-signin-message { margin: .65rem 0 0; white-space: pre-line; }
+.tf-signin-instructions { margin-block-start: 1rem; }
+.tf-signin-box #region-main-box { min-width: 0; }
+.tf-signin-box #region-main.login-container { width: 100%; max-width: none; margin: 0; box-shadow: none; }
+@media (min-width: 768px) {
+    .tf-signin-box.tf-signin-split {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+        max-width: 58rem;
+    }
+    .tf-signin-split .tf-signin-intro { border-radius: .65rem; align-content: center; }
+    .tf-login-start #page-content.tf-signin-frame { justify-content: flex-start; }
+    .tf-login-end #page-content.tf-signin-frame { justify-content: flex-end; }
+}
 .tf-reel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
 .tf-reel figure { margin: .75rem 0; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-margin-top: 5rem; }
 .tf-panel img:not(.userpicture) { display: block; max-width: 100%; max-height: 16rem; object-fit: contain; }

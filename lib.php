@@ -69,7 +69,7 @@ function theme_marginstudy_get_extra_scss(theme_config $theme): string {
 
 /** Serve only public files uploaded to a supported theme setting in the system context. */
 function theme_marginstudy_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    $allowed = in_array($filearea, ['headerlogo', 'nightlogo', 'homeimage', 'tabicon', 'loginimage', 'h5pstyle'], true)
+    $allowed = in_array($filearea, ['headerlogo', 'nightlogo', 'homeimage', 'tabicon', 'loginimage', 'loginlogo', 'h5pstyle'], true)
         || preg_match('/^(?:slide[1-3]|card[1-4])image$/D', $filearea);
     if ($context->contextlevel != CONTEXT_SYSTEM || !$allowed) {
         return false;
