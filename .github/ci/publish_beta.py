@@ -18,7 +18,8 @@ sha = os.environ["GITHUB_SHA"]
 work = Path(os.environ["RUNNER_TEMP"]) / "moodle-beta"
 work.mkdir(exist_ok=True)
 canonical = work / filename
-receipt_pattern = re.compile(r"<!-- moodle-receipt build=(\d{10}) id=(\d+) sha256=([0-9a-f]{64}) -->")
+# The API returns a version ID. A revision attached through the signed-in review page shows its review ticket.
+receipt_pattern = re.compile(r"<!-- moodle-receipt build=(\d{10}) (id=\d+|ticket=MMR-\d+) sha256=([0-9a-f]{64}) -->")
 
 
 def gh(*args):
@@ -113,7 +114,7 @@ def submit():
     if not canonical.exists():
         return
     if (work / "already-received").exists():
-        print("Verified prior Marketplace receipt for this exact ZIP. Version ID", (work / "already-received").read_text())
+        print("Verified prior Marketplace receipt for this exact ZIP:", (work / "already-received").read_text())
         return
     token = os.environ["MARKETPLACE_TOKEN"]
     if not token:
