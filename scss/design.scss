@@ -128,7 +128,27 @@ body :focus-visible { outline: 3px solid var(--ms-focus); outline-offset: 2px; }
         min-width: 0;
         max-width: 100%;
     }
-    #page-header .breadcrumb, #page-navbar .breadcrumb { flex-wrap: wrap; white-space: normal; }
+    #page-wrapper .breadcrumb:not(:empty) {
+        width: auto;
+        max-width: calc(100vw - 3rem);
+        padding-inline: 0;
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+    .tf-path ol { padding-inline: 0; }
+    // Keep drawer buttons ahead of the lesson instead of floating above enlarged text.
+    body:has(.ms-tools) #page.drawers .drawer-toggles {
+        position: static;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .25rem .5rem;
+    }
+    body:has(.ms-tools) #page.drawers .drawer-toggles .drawer-toggler {
+        position: static;
+        transform: none;
+    }
+    body:has(.ms-tools) #page.drawers .drawer-toggler.drawer-right-toggle { margin-inline-start: auto; }
     #page-header .breadcrumb-item, #page-navbar .breadcrumb-item,
     #page-header .breadcrumb-item a, #page-navbar .breadcrumb-item a {
         min-width: 0;
