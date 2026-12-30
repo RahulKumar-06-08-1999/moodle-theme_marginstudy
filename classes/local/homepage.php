@@ -43,6 +43,7 @@ final class homepage {
                         'title' => ($settings->hometitle ?? '') ?: get_site()->fullname,
                         'intro' => $settings->homeintro ?? '',
                         'image' => $theme->setting_file_url('homeimage', 'homeimage'),
+                        'imagealt' => trim($settings->homeimagealt ?? ''),
                     ]);
                     break;
                 case 'search':

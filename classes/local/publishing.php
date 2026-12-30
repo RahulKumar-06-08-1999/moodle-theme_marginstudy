@@ -47,7 +47,8 @@ final class publishing {
                     }
                     $items[] = ['index' => $i, 'title' => $settings->{$key . 'title'},
                         'text' => $settings->{$key . 'text'} ?? '', 'url' => self::weburl($settings->{$key . 'url'} ?? ''),
-                        'image' => $theme->setting_file_url($key . 'image', $key . 'image')];
+                        'image' => $theme->setting_file_url($key . 'image', $key . 'image'),
+                        'imagealt' => trim($settings->{$key . 'imagealt'} ?? '')];
                 }
                 break;
             case 'faq':

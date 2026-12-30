@@ -12,12 +12,12 @@
     <div id="page" class="tf-signin-page">
         <div id="page-content" class="tf-signin-frame">
             <div class="tf-signin-box {{#split}}tf-signin-split{{/split}}">
-                <header class="tf-signin-intro">
+                <section class="tf-signin-intro" aria-labelledby="tf-signin-title">
                     {{#logo}}<img class="tf-signin-logo" src="{{logo}}" alt="">{{/logo}}
-                    <h2 class="tf-signin-title">{{title}}</h2>
+                    <p id="tf-signin-title" class="tf-signin-title">{{title}}</p>
                     {{#welcome}}<p class="tf-signin-message">{{welcome}}</p>{{/welcome}}
                     {{#instructions}}<div class="tf-signin-instructions">{{{instructions}}}</div>{{/instructions}}
-                </header>
+                </section>
                 <div id="region-main-box">
                     <div id="region-main" class="login-container">{{{output.main_content}}}</div>
                 </div>

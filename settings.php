@@ -51,6 +51,8 @@ if ($ADMIN->fulltree) {
     $add(new admin_setting_configtextarea($prefix . 'homeintro', $label('homeintro'), '', '', PARAM_TEXT));
     $add(new admin_setting_configstoredfile($prefix . 'homeimage', $label('homeimage'), $label('homeimage_help'),
         'homeimage', 0, $files));
+    $add(new admin_setting_configtext($prefix . 'homeimagealt', $label('homeimagealt'),
+        $label('imagealthelp'), '', PARAM_TEXT));
     foreach (['one', 'two'] as $key) {
         $add(new admin_setting_configtext($prefix . 'title' . $key, $label('title' . $key), '', '', PARAM_TEXT));
         $add(new admin_setting_confightmleditor($prefix . 'content' . $key, $label('content' . $key),

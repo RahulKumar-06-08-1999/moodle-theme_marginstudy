@@ -3,6 +3,7 @@ import os
 import shutil
 
 from playwright.sync_api import expect, sync_playwright
+from accessibility import check_accessibility
 
 root = "http://127.0.0.1:8000"
 title = "Northbank Arts & Sciences"
@@ -31,6 +32,8 @@ with sync_playwright() as pw:
         page.goto(root + "/login/index.php")
         expect(page.locator(".tf-signin-title")).to_have_text(title)
         expect(page.locator(".tf-signin-message")).to_have_text(welcome)
+        expect(page.get_by_role("region", name=title)).to_be_visible()
+        check_accessibility(page, ".tf-signin-intro")
         assert page.locator(".tf-signin-logo").evaluate("el => el.decode().then(() => el.naturalWidth > 0)")
         intro = page.locator(".tf-signin-intro").bounding_box()
         form = page.locator("#region-main-box").bounding_box()
@@ -49,9 +52,13 @@ with sync_playwright() as pw:
     expect(page.locator(".tf-signin-intro")).to_have_count(0)
     page.goto(root + "/login/index.php")
     expect(page.locator("#login .toggle-sensitive-btn")).to_be_attached()
-    page.locator("#username").fill("learner")
+    page.locator("#username").focus()
+    page.keyboard.type("learner")
+    page.keyboard.press("Tab")
+    expect(page.locator("#password")).to_be_focused()
     page.locator("#password").fill(os.environ["STUDY_PASS"])
-    page.locator('form:has(#password) button[type="submit"]').click()
+    page.keyboard.press("Enter")
+    page.wait_for_url(lambda url: "/login/" not in url)
     page.goto(root + "/my/")
     expect(page.locator(".ms-desk")).to_be_visible()
     browser.close()

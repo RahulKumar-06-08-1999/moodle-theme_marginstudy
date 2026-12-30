@@ -2,15 +2,15 @@
 <section class="ms-content tf-panel" data-panel="{{panel}}" aria-labelledby="tf-{{panel}}">
     <h2 id="tf-{{panel}}">{{title}}</h2>
     {{#slides}}
-    <div class="tf-reel" aria-labelledby="tf-{{panel}}" tabindex="0">
+    <div class="tf-reel" role="group" aria-labelledby="tf-{{panel}}" tabindex="0">
         {{#items}}<figure id="tf-slide-{{index}}" tabindex="-1">
-            {{#image}}<img src="{{.}}" alt="" loading="lazy">{{/image}}
+            {{#image}}<img src="{{.}}" alt="{{imagealt}}" loading="lazy">{{/image}}
             <figcaption><h3>{{#url}}<a href="{{.}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{text}}</p></figcaption>
         </figure>{{/items}}
     </div>
     {{#multiple}}<nav class="tf-reel-nav" aria-label="{{#str}}slidepicker,theme_marginstudy{{/str}}">{{#items}}<a href="#tf-slide-{{index}}">{{title}}</a>{{/items}}</nav>{{/multiple}}
     {{/slides}}
-    {{#cards}}<ul class="tf-cards">{{#items}}<li>{{#image}}<img src="{{.}}" alt="" loading="lazy">{{/image}}
+    {{#cards}}<ul class="tf-cards">{{#items}}<li>{{#image}}<img src="{{.}}" alt="{{imagealt}}" loading="lazy">{{/image}}
         <h3>{{#url}}<a href="{{.}}">{{title}}</a>{{/url}}{{^url}}{{title}}{{/url}}</h3><p>{{text}}</p></li>{{/items}}</ul>{{/cards}}
     {{#faq}}{{#items}}<details><summary>{{label}}</summary><p>{{value}}</p></details>{{/items}}{{/faq}}
     {{#numbers}}<dl class="tf-numbers">{{#items}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/items}}</dl>{{/numbers}}

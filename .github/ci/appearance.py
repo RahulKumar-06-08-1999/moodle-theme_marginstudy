@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from accessibility import check_accessibility
 
 root = "http://127.0.0.1:8000"
 home = root + "/?redirect=0"
@@ -52,6 +53,8 @@ with sync_playwright() as pw:
     expect(logo).to_be_visible()
     assert logo.evaluate("el => el.decode().then(() => el.naturalWidth > 0)"), logo.get_attribute("src")
     expect(page.locator(".ms-home-hero img")).to_be_visible()
+    expect(page.locator(".ms-home-hero img")).to_have_attribute("alt", "")
+    check_accessibility(page, ".ms-home", ".ms-mode")
     assert page.locator(".ms-home-hero img").evaluate("el => el.complete && el.naturalWidth > 0")
     assert token(page, "--ms-headbg") == "#ece7d9"
     page.screenshot(path=out / "custom-home.png")
@@ -85,6 +88,14 @@ with sync_playwright() as pw:
     panels = page.locator(".ms-home").bounding_box()
     assert helpdesk.bounding_box()["y"] >= panels["y"] + panels["height"] - 1
     page.screenshot(path=out / "mobile-home.png")
+    summary = page.locator(".ms-mode summary")
+    summary.focus()
+    page.keyboard.press("Enter")
+    page.keyboard.press("Tab")
+    expect(page.locator(".ms-mode select")).to_be_focused()
+    check_accessibility(page, ".ms-home", ".ms-mode")
+    summary.focus()
+    page.keyboard.press("Enter")
     helpdesk.focus()
     expect(helpdesk).to_be_in_viewport()
     search = page.locator(".ms-home-search")
@@ -111,6 +122,13 @@ with sync_playwright() as pw:
     layout.select_option("list")
     admin.get_by_label("Homepage layout", exact=True).select_option("columns")
     admin.locator('input[name="s_theme_marginstudy_lightheadbg"]').fill("#ffe8b2")
+    descriptions = {
+        "home": 'Route to the "Arts & Sciences" entrance',
+        "slide1": "Autumn registration opens in Hall A",
+        "card1": "Welcome desk on the ground floor",
+    }
+    for key, description in descriptions.items():
+        admin.locator(f'input[name="s_theme_marginstudy_{key}imagealt"]').fill(description)
     admin.get_by_role("button", name="Save changes", exact=True).click()
     admin.goto(home)
     expect(admin.locator(".ms-categories ul.ms-list")).to_be_visible()
@@ -146,6 +164,9 @@ with sync_playwright() as pw:
     expect(admin.locator(".tf-contrast-dark").get_by_role("row").filter(has_text="Header text and icons")).to_contain_text("Meets target")
     admin.goto(home)
     expect(admin.locator(".tf-reel figure")).to_have_count(2)
+    for description in descriptions.values():
+        expect(admin.locator(".ms-home").get_by_role("img", name=description, exact=True)).to_have_count(1)
+    check_accessibility(admin, ".ms-home", ".ms-mode")
     admin.locator(".tf-reel-nav").get_by_role("link", name="Winter intake").click()
     expect(admin.locator("#tf-slide-2")).to_be_in_viewport()
     admin.locator('[data-panel="faq"] summary').first.click()

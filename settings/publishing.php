@@ -41,6 +41,8 @@ foreach (['slide' => 3, 'card' => 4] as $type => $maximum) {
         $add(new admin_setting_configtextarea($prefix . $key . 'text', $item . ' / ' . $label('itemtext'), '', '', PARAM_TEXT));
         $add(new admin_setting_configstoredfile($prefix . $key . 'image', $item . ' / ' . $label('itemimage'), '',
             $key . 'image', 0, $files));
+        $add(new admin_setting_configtext($prefix . $key . 'imagealt', $item . ' / ' . $label('itemimagealt'),
+            $label('imagealthelp'), '', PARAM_TEXT));
         $add(new admin_setting_configtext($prefix . $key . 'url', $item . ' / ' . $label('itemurl'),
             $label('weburlhelp'), '', PARAM_URL));
     }
