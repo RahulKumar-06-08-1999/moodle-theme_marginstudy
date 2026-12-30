@@ -120,3 +120,7 @@ jobs:
         env:
           MARKETPLACE_TOKEN: ${{ secrets.MOODLE_MARKETPLACE_TOKEN }}
         run: python3 .github/ci/publish_beta.py marketplace theme_marginstudy taalfolio-0.0.1-beta.zip
+      - name: Record the Marketplace acknowledgement for safe retries during review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/ci/publish_beta.py receipt theme_marginstudy taalfolio-0.0.1-beta.zip

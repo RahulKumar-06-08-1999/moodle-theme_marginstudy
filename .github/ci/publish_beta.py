@@ -18,6 +18,7 @@ sha = os.environ["GITHUB_SHA"]
 work = Path(os.environ["RUNNER_TEMP"]) / "moodle-beta"
 work.mkdir(exist_ok=True)
 canonical = work / filename
+receipt_pattern = re.compile(r"<!-- moodle-receipt build=(\d{10}) id=(\d+) sha256=([0-9a-f]{64}) -->")
 
 
 def gh(*args):
@@ -66,8 +67,8 @@ def publish():
         public = response.read()
     oldbuild, oldfiles = manifest(public)
     changed = {p for p in files.keys() | oldfiles.keys() if files.get(p) != oldfiles.get(p)}
-    if build < oldbuild or (build == oldbuild and any(not p.endswith(".md") for p in changed)):
-        raise ValueError("Increase the numeric Moodle build when installable code changes")
+    if build < oldbuild or (build == oldbuild and changed):
+        raise ValueError("Increase the numeric Moodle build when the install ZIP contents change")
     if changed:
         name = filename + ".candidate"
         candidate = assets.get(name)
@@ -94,10 +95,15 @@ def publish():
         asset_api(backup, "DELETE")
     api("/git/refs/tags/" + tag, "-X", "PATCH", "-f", "sha=" + sha, "-F", "force=false")
     marker = "<!-- rolling-beta-build -->"
+    receipt = receipt_pattern.search(release["body"] or "")
     notes = (release["body"] or "").split(marker)[0].rstrip()
     notes = re.sub(r"Build \*{0,2}\d{10}\*{0,2}\.\s*\[[^\]]+\]\([^)]+\)\.?", "", notes)
     tests = f"https://github.com/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     status = f"Current Moodle build **{build}**. [Acceptance tests]({tests})."
+    if receipt:
+        status += "\n" + receipt[0]
+        if int(receipt[1]) == build and receipt[3] == hashlib.sha256(public).hexdigest():
+            (work / "already-received").write_text(receipt[2])
     api("/releases/" + str(release["id"]), "-X", "PATCH", "-f", "body=" + notes.rstrip() + "\n\n" + marker + "\n" + status)
     canonical.write_bytes(public)
     print(f"Published build {build}, SHA-256 {hashlib.sha256(public).hexdigest()}.")
@@ -105,6 +111,9 @@ def publish():
 
 def submit():
     if not canonical.exists():
+        return
+    if (work / "already-received").exists():
+        print("Verified prior Marketplace receipt for this exact ZIP. Version ID", (work / "already-received").read_text())
         return
     token = os.environ["MARKETPLACE_TOKEN"]
     if not token:
@@ -139,6 +148,8 @@ def submit():
     answer = json.loads(result.read_bytes())
     if str(answer["version"]) != str(build):
         raise ValueError("Marketplace acknowledged an unexpected build")
+    receipt = f"<!-- moodle-receipt build={build} id={int(answer['id'])} sha256={hashlib.sha256(content).hexdigest()} -->"
+    (work / "new-receipt").write_text(receipt)
     print(f"Marketplace received build {build}, version ID {answer['id']}, status {answer['status']}.")
 
 
@@ -146,5 +157,10 @@ if mode == "github":
     publish()
 elif mode == "marketplace":
     submit()
+elif mode == "receipt":
+    if (work / "new-receipt").exists():
+        release = api("/releases/tags/" + tag)
+        notes = receipt_pattern.sub("", release["body"] or "").rstrip()
+        api("/releases/" + str(release["id"]), "-X", "PATCH", "-f", "body=" + notes + "\n" + (work / "new-receipt").read_text())
 else:
     raise ValueError("Unknown publishing step")
